@@ -33,3 +33,6 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 
 ## Iteration 4 (2026-11-30)
 - Page banners now keep a 1920x600 shape (aspect 3.2:1, min 280px tall) with no parallax/zoom crop, so a 1920x600 image shows in full on desktop; overlay lightened to 35%
+
+## Iteration 5 (2026-11-30)
+- YouTube list now shows regular videos only (no Shorts): backend scrapes channel /videos tab (ytInitialData lockupViewModel), fallback RSS minus /shorts/ links. 11 videos currently

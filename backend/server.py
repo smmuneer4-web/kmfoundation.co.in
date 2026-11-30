@@ -197,13 +197,54 @@ _YT_CACHE: dict[str, tuple[float, list]] = {}
 _YT_NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
 
 
-@api_router.get("/youtube/videos")
-async def youtube_videos(channel_id: str = Query(..., min_length=10, max_length=40)):
-    if not _re.fullmatch(r"UC[\w-]{20,30}", channel_id):
-        raise HTTPException(status_code=422, detail="Invalid YouTube channel id")
-    cached = _YT_CACHE.get(channel_id)
-    if cached and time.time() - cached[0] < 1800:
-        return cached[1]
+def _walk_lockups(node, out):
+    if isinstance(node, dict):
+        lv = node.get("lockupViewModel")
+        if lv and lv.get("contentType") == "LOCKUP_CONTENT_TYPE_VIDEO" and lv.get("contentId"):
+            md = lv.get("metadata", {}).get("lockupMetadataViewModel", {})
+            rows = md.get("metadata", {}).get("contentMetadataViewModel", {}).get("metadataRows", [])
+            parts = [p.get("text", {}).get("content", "") for r in rows for p in r.get("metadataParts", [])]
+            out.append({"id": lv["contentId"], "title": md.get("title", {}).get("content", ""),
+                        "published": parts[-1] if parts else ""})
+            return
+        vr = node.get("videoRenderer")
+        if vr and vr.get("videoId"):
+            out.append({"id": vr["videoId"], "title": "".join(r.get("text", "") for r in vr.get("title", {}).get("runs", [])),
+                        "published": vr.get("publishedTimeText", {}).get("simpleText", "")})
+            return
+        for v in node.values():
+            _walk_lockups(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            _walk_lockups(v, out)
+
+
+async def _scrape_channel_videos(channel_id: str) -> list:
+    """Regular (non-Shorts) uploads from the channel's Videos tab."""
+    import json as _json
+    try:
+        async with httpx.AsyncClient(timeout=20, follow_redirects=True) as http:
+            r = await http.get(f"https://www.youtube.com/channel/{channel_id}/videos",
+                               headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+                                        "Accept-Language": "en-US,en"})
+        m = _re.search(r"var ytInitialData = (\{.*?\});</script>", r.text, _re.S)
+        if not m:
+            return []
+        out: list = []
+        _walk_lockups(_json.loads(m.group(1)), out)
+    except Exception as exc:
+        logger.error("YouTube videos tab scrape failed: %s", exc)
+        return []
+    seen, videos = set(), []
+    for v in out:
+        if v["id"] not in seen:
+            seen.add(v["id"])
+            videos.append({**v, "thumbnail": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg"})
+    return videos
+
+
+async def _rss_long_videos(channel_id: str):
+    """Fallback: RSS feed minus Shorts. None when the feed itself fails."""
     try:
         async with httpx.AsyncClient(timeout=15) as http:
             r = await http.get("https://www.youtube.com/feeds/videos.xml", params={"channel_id": channel_id})
@@ -211,18 +252,31 @@ async def youtube_videos(channel_id: str = Query(..., min_length=10, max_length=
         root = ET.fromstring(r.text)
     except Exception as exc:
         logger.error("YouTube feed failed: %s", exc)
-        raise HTTPException(status_code=502, detail="Could not load YouTube videos")
+        return None
     videos = []
     for e in root.findall("a:entry", _YT_NS):
         vid = e.findtext("yt:videoId", default="", namespaces=_YT_NS)
-        if not vid:
+        link = e.find("a:link", _YT_NS)
+        if not vid or (link is not None and "/shorts/" in link.get("href", "")):
             continue
-        videos.append({
-            "id": vid,
-            "title": e.findtext("a:title", default="", namespaces=_YT_NS),
-            "published": e.findtext("a:published", default="", namespaces=_YT_NS),
-            "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
-        })
+        videos.append({"id": vid, "title": e.findtext("a:title", default="", namespaces=_YT_NS),
+                       "published": e.findtext("a:published", default="", namespaces=_YT_NS),
+                       "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"})
+    return videos
+
+
+@api_router.get("/youtube/videos")
+async def youtube_videos(channel_id: str = Query(..., min_length=10, max_length=40)):
+    if not _re.fullmatch(r"UC[\w-]{20,30}", channel_id):
+        raise HTTPException(status_code=422, detail="Invalid YouTube channel id")
+    cached = _YT_CACHE.get(channel_id)
+    if cached and time.time() - cached[0] < 1800:
+        return cached[1]
+    videos = await _scrape_channel_videos(channel_id)
+    if not videos:
+        videos = await _rss_long_videos(channel_id)
+    if videos is None:
+        raise HTTPException(status_code=502, detail="Could not load YouTube videos")
     _YT_CACHE[channel_id] = (time.time(), videos)
     return videos
 

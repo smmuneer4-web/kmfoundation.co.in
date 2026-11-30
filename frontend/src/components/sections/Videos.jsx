@@ -104,7 +104,7 @@ export const VideoList = ({ title }) => {
                 </span>
                 {selected === i && playing && <span className="absolute left-2 top-2 bg-km-red px-2 py-0.5 font-inter text-[11px] font-semibold uppercase text-white">Now playing</span>}
               </div>
-              <p className="line-clamp-2 h-[52px] px-3 py-2 font-inter text-[13px] font-medium leading-[18px] text-[#222]">{v.title}</p>
+              <p className="mx-3 my-2 line-clamp-2 h-[44px] overflow-hidden font-inter text-[13px] font-medium leading-[22px] text-[#222]">{v.title}</p>
             </button>
           </StaggerItem>
         ))}

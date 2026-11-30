@@ -1,0 +1,83 @@
+{
+  "app_type": "marketing_site",
+  "business_context": "KM Foundation Educational Services LLP",
+  "typography": {
+    "headings": "Poppins, sans-serif",
+    "body": "Inter, Roboto, sans-serif",
+    "weights": {
+      "normal": "400",
+      "medium": "500",
+      "bold": "700",
+      "heavy": "900"
+    },
+    "styles": {
+      "eyebrow": "text-sm uppercase text-gray-500 font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-8 after:h-0.5 after:bg-[#E31E24]"
+    }
+  },
+  "colors": {
+    "primary": "#E31E24",
+    "primary_light": "#FF2B33",
+    "background_white": "#FFFFFF",
+    "background_grey": "#F7F7F7",
+    "text_black": "#000000",
+    "text_grey": "#4A4A4A",
+    "topbar_black": "#111111",
+    "whatsapp_green": "#25D366"
+  },
+  "layout": {
+    "top_bar": "bg-[#111111] text-white flex justify-between items-center text-sm. Left side: marquee ticker. Right side: slanted red block (#E31E24) with social icons.",
+    "header": "bg-white sticky top-0 z-50 shadow-sm flex justify-between items-center py-4 px-8.",
+    "hero": "relative w-full h-[60vh] md:h-[80vh] flex flex-col justify-center items-center text-center text-white bg-black/50 bg-blend-overlay bg-cover bg-center",
+    "footer": "bg-[#111111] text-white py-12"
+  },
+  "components": {
+    "marquee": "Black background, white text, continuous scrolling left.",
+    "service_card": "bg-white shadow-lg rounded-lg overflow-hidden relative. Image on top. Red square icon tab overlapping the image/content boundary.",
+    "stat_box": "border-2 border-[#E31E24] p-6 text-center bg-white",
+    "testimonial_card": "bg-white p-6 shadow-md rounded-lg. Includes red stars for rating.",
+    "blog_card": "bg-white shadow-md rounded-lg overflow-hidden relative. Red date tag positioned absolutely over the image.",
+    "whatsapp_button": "fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-xl z-50 flex items-center gap-2 hover:scale-105 transition-transform"
+  },
+  "visual_enhancers": {
+    "doodles": "White dashed paper-plane doodle on heroes. Dashed plane-route doodles on red sections.",
+    "silhouettes": "City skyline grey silhouette strips used as section dividers or backgrounds."
+  },
+  "motion": {
+    "library": "framer-motion",
+    "scroll_reveals": "Replace default Elementor animations with tasteful Framer Motion scroll reveals.",
+    "hero": "Subtle scale-up/parallax on background image, fade-up on text.",
+    "cards": "Staggered fade-up (y: 30, opacity: 0 -> y: 0, opacity: 1) with 0.1s delay between items.",
+    "images": "Clip-path reveals (inset 100% 0 0 0 -> inset 0 0 0 0) for standalone images."
+  },
+  "image_urls": [
+    { "category": "logo", "url": "/km/KM-Logo-1024x246.png", "description": "Main Header Logo" },
+    { "category": "logo_footer", "url": "/km/km-logos-300x70.png", "description": "Footer Logo" },
+    { "category": "hero_home", "url": "/km/Group-2088.png", "description": "Home Hero Slide 1" },
+    { "category": "hero_home", "url": "/km/Group-2155.jpg", "description": "Home Hero Slide 2" },
+    { "category": "hero_home", "url": "/km/3e4138bff4fd9eedf09a393bde1deaa7-scaled.jpg", "description": "Home Hero Slide 3" },
+    { "category": "hero_about", "url": "/km/student-red-gown.png", "description": "About Us Hero" },
+    { "category": "hero_services", "url": "/km/WhatsApp-Image-2025-03-08-at-4.31.11-PM.jpeg", "description": "Services Hero" },
+    { "category": "hero_abroad", "url": "/km/Group-213.jpg", "description": "Abroad Admissions Hero" },
+    { "category": "hero_domestic", "url": "/km/Group-218-1.jpg", "description": "Domestic Admissions Hero" },
+    { "category": "hero_contact", "url": "/km/Group-232.jpg", "description": "Contact Us Hero" },
+    { "category": "hero_blog", "url": "/km/Group-231.png", "description": "Blog Hero" },
+    { "category": "hero_careers", "url": "/km/Group-220.jpg", "description": "Careers Hero" }
+  ],
+  "instructions_to_main_agent": [
+    "CLONE EXACTLY: Replicate the layout, colors, and components of the original KM Foundation website exactly as described. Do not invent new designs.",
+    "USE LOCAL IMAGES: All images are provided locally in /app/frontend/public/km/. Use the exact paths specified in image_urls.",
+    "ANIMATIONS: Implement tasteful scroll animations using framer-motion. Use staggered fade-ups for grids, subtle parallax for heroes, and clip reveals for images.",
+    "TOP BAR: Implement the black marquee ticker on the left and the red slanted block on the right with social icons.",
+    "FORMS: The contact form must save to a database (viewable in the admin enquiries page) and send an email to info@kmfoundation.co.in.",
+    "TESTING: All interactive and key informational elements MUST include a `data-testid` attribute (e.g., data-testid=\"contact-submit-button\").",
+    "TRANSPARENCY: DO NOT use complete transparent background in header, overlays, or any surface that has content under it. Use solid colors or heavy blur."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) where appropriate, but avoid fully transparent backgrounds.",
+    "You MUST NOT apply universal transition (e.g., `transition: all`). Always add transitions for specific interactive elements.",
+    "You MUST NOT center align the app container.",
+    "Every interaction needs micro-animations - hover states, transitions, and entrance animations.",
+    "Use `sonner` for toasts."
+  ]
+}

@@ -14,7 +14,20 @@ module.exports = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
+      fontFamily: {
+        inter: ['Inter', 'sans-serif'],
+        roboto: ['Roboto', 'sans-serif'],
+        poppins: ['Poppins', 'sans-serif'],
+      },
       colors: {
+        km: {
+          red: '#FD1317',
+          redDark: '#D90E12',
+          dark: '#191415',
+          ink: '#111111',
+          soft: '#F8F8F6',
+          grey: '#6B6B6B',
+        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

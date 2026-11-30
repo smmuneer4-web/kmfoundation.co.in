@@ -230,3 +230,14 @@ body {
 .gallery-panel:hover img {
     transform: scale(calc(var(--km-s, 1.08) * 1.06));
 }
+
+@media (min-width: 1024px) {
+    .gallery-panel {
+        flex: 1 1 0%;
+        min-width: 0;
+        transition: flex-grow 0.9s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .gallery-panel:hover {
+        flex-grow: 2;
+    }
+}

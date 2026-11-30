@@ -1,0 +1,12 @@
+# Free automatic HTTPS (Let's Encrypt) for your domain and www.
+{$DOMAIN}, www.{$DOMAIN} {
+    encode gzip
+
+    handle /api/* {
+        reverse_proxy backend:8001
+    }
+
+    handle {
+        reverse_proxy frontend:80
+    }
+}

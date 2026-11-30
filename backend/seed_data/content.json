@@ -1,0 +1,703 @@
+[
+ {
+  "slug": "home",
+  "data": [
+   {
+    "id": "d1",
+    "type": "hero",
+    "visible": true,
+    "data": {
+     "title": "Right Choice for Your Bright Future!",
+     "subtitle": "We offer complete assistance in finding top-rated universities and career-promising courses for your bright future",
+     "videoUrl": "https://res.cloudinary.com/sikcrs7y/video/upload/v1796039118/KM_STUDENT_AD_FINAL_V7_2_f45ish.mp4",
+     "images": [
+      "/km/Group-2088.png",
+      "/km/Group-2155.jpg"
+     ],
+     "buttonText": "",
+     "buttonLink": ""
+    }
+   },
+   {
+    "id": "d2",
+    "type": "about",
+    "visible": true,
+    "data": {
+     "eyebrow": "GET TO KNOW",
+     "title": "WHO WE ARE",
+     "subtitle": "We have the most qualified instructors in your hometown.",
+     "text": "KM Foundation was formed in the year of 2010 and has evolved to become one of the most trusted educational organizations in India. Our organization is headed by leading professionals from various spheres and has branched into all districts of Kerala. We also have our sister concern in most of the overseas destinations. We get students admitted only in colleges with valid affiliations like AICTE, Indian medical council, Indian nursing council, state government and university approved colleges. We guide you to world class colleges and universities in Kerala, Karnataka, Tamilnadu, Pondicherry and Maharashtra, which offer undergraduate, post graduate and diploma courses, as well as doctoral research in wide ranging disciplines like engineering, medicine, Nano medical sciences, Ayurveda, management education, mass communication etc...",
+     "image": "/km/Group-233-3.png",
+     "imageRight": false,
+     "buttonText": "Discover More",
+     "buttonLink": "/about-us"
+    }
+   },
+   {
+    "id": "d3",
+    "type": "services",
+    "visible": true,
+    "data": {
+     "eyebrow": "OUR TOP SERVICES",
+     "title": "We Offers Citizenship & Immigration Services",
+     "cards": [
+      {
+       "title": "Abroad Admissions",
+       "text": "Every career-building scholar is entitled to our best career",
+       "image": "/km/Group-2599.png",
+       "link": "/abroad-admissions",
+       "tab": false
+      },
+      {
+       "title": "Domestic Admissions",
+       "text": "Every career-building scholar is entitled to our best career",
+       "image": "/km/Group-25898.png",
+       "link": "/domestic-admission",
+       "tab": false
+      }
+     ]
+    }
+   },
+   {
+    "id": "d4",
+    "type": "benefits",
+    "visible": true,
+    "data": {
+     "eyebrow": "OUR BENEFITS LIST",
+     "title": "Most Trusted Visa & Immigration",
+     "items": [
+      "Most Trusted Visa & Immigration",
+      "Fast Visa Process",
+      "Get Country Citizenship",
+      "Help in Documentation"
+     ],
+     "image": "/km/Group-301.png",
+     "sideText": "Exploring Around The Globe",
+     "showVideo": true
+    }
+   },
+   {
+    "id": "d5",
+    "type": "gallery",
+    "visible": true,
+    "data": {
+     "useYoutube": true,
+     "title": "Our YouTube Videos",
+     "background": "/km/Group-247.png",
+     "images": [
+      "/km/Group-246-1.png",
+      "/km/Group-247-1.png",
+      "/km/Group-248-1.png",
+      "/km/Group-249-1.png"
+     ]
+    }
+   },
+   {
+    "id": "d6",
+    "type": "testimonial",
+    "visible": true,
+    "data": {
+     "quote": "Thank you for making the process of getting a Canada visa so easy. Your phone and email response was prompt and courteous. I received my passport with the visa one day earlier than I had anticipated.",
+     "name": "Akbar Ali",
+     "image": "/km/88b2c6e631d49ba71bf78403b96ec1a0.png"
+    }
+   },
+   {
+    "id": "d7",
+    "type": "blogGrid",
+    "visible": true,
+    "data": {
+     "eyebrow": "NEWS AND BLOGS",
+     "title": "Latest News & Articles From the Blog",
+     "posts": [
+      {
+       "title": "How to Ensure Direct for The Hassle-Free Visa Process",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-248.jpg",
+       "link": "/blog-page"
+      },
+      {
+       "title": "How to Ensure Direct for The Hassle-Free Visa Process",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-249.png",
+       "link": "/blog-page"
+      },
+      {
+       "title": "How to Ensure Direct for The Hassle-Free Visa Process",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-250.png",
+       "link": "/blog-page"
+      }
+     ]
+    }
+   },
+   {
+    "id": "d8",
+    "type": "contactBlock",
+    "visible": true,
+    "data": {
+     "eyebrow": "CONTACT WITH US",
+     "title": "Contact for Abroad Admissions",
+     "tag": "Banglore",
+     "text": "There are many variations of passages the simply free text available in the market majority dolore magna.",
+     "image": "/km/licensed-image-1.png",
+     "address": "H. Office: No. : 692, 5th Floor, KAY AAR IVY Building, 6th A Cross Rd, Koramangala 3rd Block, Bengaluru, Karnataka - 560034",
+     "email": "info@kmfoundation.co.in",
+     "phones": [
+      "+91 9747000092",
+      "+91 8681000092"
+     ],
+     "branches": "Malappuram, Thrissur, Idukki",
+     "formTitle": "Request a Appointment"
+    }
+   },
+   {
+    "id": "d9",
+    "type": "logos",
+    "visible": true,
+    "data": {
+     "title": "AFFILIATED COLLEGES",
+     "logos": [
+      "/km/image-6.png",
+      "/km/image-1.png",
+      "/km/image-2-3.png",
+      "/km/image-3.png",
+      "/km/image-4.png",
+      "/km/image-5.png"
+     ]
+    }
+   }
+  ],
+  "updated_at": "2026-11-30T11:48:33.825620+00:00",
+  "updated_by": "admin@kmfoundation.co.in"
+ },
+ {
+  "slug": "settings",
+  "data": {
+   "ticker": "Latest Updates: Admissions Open for Academic Year 2027–28 | Apply Now & Secure Your Future!",
+   "logo": "/km/KM-Logo-1024x246.png",
+   "footerLogo": "/km/km-logos-300x70.png",
+   "facebook": "https://www.facebook.com/officialkmfoundation",
+   "instagram": "https://www.instagram.com/kmfoundationofficial?gwpx=bG1rMHN6cXRnamk2&utm_source=qr",
+   "linkedin": "https://www.linkedin.com/company/km-educational-services-llp",
+   "youtubeChannelId": "UC_3hNVLbxSMIqCZyw1rHbCA",
+   "whatsapp": "9188846272725",
+   "tollFree": "",
+   "email": "info@kmfoundation.co.in",
+   "address": "H. Office: No. : 692, 5th Floor, KAY AAR IVY Building, 6th A Cross Rd, Koramangala 3rd Block, Bengaluru, Karnataka – 560034",
+   "hours": "Mon – Sat: 10:00 am to 19:00 pm Sunday: Closed",
+   "footerAbout": "KM Foundation was formed in the year of 2010 and has evolved to become one of the most trusted organisations in India.",
+   "copyright": "Copyright © 2025 KM Foundation. All Rights Reserved.",
+   "youtubeVideoIds": [
+    "jbjtZmnPt1Q",
+    "21CEo5_49tA",
+    "r7jxJJR4esQ",
+    "D0iPcDiRG_U",
+    "84AuZUgJhFc",
+    "gqe5bFWNcEg",
+    "h4fmkMIvpNQ"
+   ]
+  },
+  "updated_at": "2026-11-30T12:31:47.455891+00:00",
+  "updated_by": "admin@kmfoundation.co.in"
+ },
+ {
+  "slug": "contact",
+  "data": [
+   {
+    "id": "d43",
+    "type": "pageHero",
+    "visible": true,
+    "data": {
+     "title": "Contact us",
+     "crumb": "Contact us",
+     "image": "https://res.cloudinary.com/sikcrs7y/image/upload/v1796043737/Contact_Us_Banner_with_Blank_Laptop_heumvi.png"
+    }
+   },
+   {
+    "id": "d44",
+    "type": "contactInfo",
+    "visible": true,
+    "data": {
+     "eyebrow": "Contact With Us",
+     "title": "Feel Free To Get In\nTouch With Us",
+     "enquiries": [
+      {
+       "label": "Student Enquiry :",
+       "value": "+918884627275",
+       "link": "tel:+918884627275"
+      },
+      {
+       "label": "Business Enquiry :",
+       "value": "+918681000092",
+       "link": "tel:+918681000092"
+      },
+      {
+       "label": "Marketing Enquiry :",
+       "value": "+91 8681000092",
+       "link": "tel:+918681000092"
+      }
+     ]
+    }
+   },
+   {
+    "id": "d45",
+    "type": "offices",
+    "visible": true,
+    "data": {
+     "eyebrow": "CHECKOUT OUR LOCATION",
+     "title": "Our Consultancy Offices In World",
+     "offices": [
+      "Bengaluru",
+      "Malappuram"
+     ],
+     "text": "",
+     "image": "https://res.cloudinary.com/sikcrs7y/image/upload/v1796039471/IMG_6932_b8nke9.jpg",
+     "address": "H. Office: No. 692, 5th Floor, KAY AAR IVY Building, 6th A Cross Rd, Koramangala 3rd Block, Bengaluru, Karnataka - 560034",
+     "email": "info@kmfoundation.co.in",
+     "supportEmail": "support@kmfoundation.co.in",
+     "phone": "+91 8884627275",
+     "hours": [
+      {
+       "day": "Sunday",
+       "time": "Holiday"
+      },
+      {
+       "day": "Monday to Friday",
+       "time": "10:00 am - 19:00 pm"
+      },
+      {
+       "day": "Saturday",
+       "time": "11:00 am - 20:00 pm"
+      }
+     ]
+    }
+   }
+  ],
+  "updated_at": "2026-11-30T13:04:04.491322+00:00",
+  "updated_by": "admin@kmfoundation.co.in"
+ },
+ {
+  "slug": "about",
+  "data": [
+   {
+    "id": "d10",
+    "type": "pageHero",
+    "visible": true,
+    "data": {
+     "title": "About us",
+     "crumb": "ABOUT US",
+     "image": "https://res.cloudinary.com/sikcrs7y/image/upload/v1796043259/km_foundation_about_us_banner_1920x600_red_white_black_jolcxq.png"
+    }
+   },
+   {
+    "id": "d11",
+    "type": "about",
+    "visible": true,
+    "data": {
+     "eyebrow": "Get to know",
+     "title": "WHO WE ARE",
+     "subtitle": "We have the most qualified instructors in your hometown.",
+     "text": "KM Foundation was formed in the year of 2010 and has evolved to become one of the most trusted educational organizations in India. Our organization is headed by leading professionals from various spheres and has branched into all districts of Kerala. We also have our sister concern in most of the overseas destinations. We get students admitted only in colleges with valid affiliations like AICTE, Indian medical council, Indian nursing council, state government and university approved colleges. We guide you to world class colleges and universities in Kerala, Karnataka, Tamilnadu, Pondicherry and Maharashtra, which offer undergraduate, post graduate and diploma courses, as well as doctoral research in wide ranging disciplines like engineering, medicine, Nano medical sciences, Ayurveda, management education, mass communication etc...",
+     "image": "/km/Group-233-2.png",
+     "imageRight": false,
+     "buttonText": "Discover more",
+     "buttonLink": "/sevices"
+    }
+   },
+   {
+    "id": "d12",
+    "type": "purpose",
+    "visible": true,
+    "data": {
+     "eyebrow": "OUR PURPOSE",
+     "title": "Inspiring The Future",
+     "icon": "/km/Group-98-1.jpg",
+     "items": [
+      {
+       "title": "Vision",
+       "text": "We at KM Foundation have a dream! We dream of an aware, informed and empowered youth force, surging forth into an illuminated era for India; soaring on the wings of accessible, globally relevant and logically applicable knowledge – from the rural terrains to suburbia!"
+      },
+      {
+       "title": "Mission",
+       "text": "To make Quality Education and Corporate best practices, readily available to Maximum possible youth of India-In India and on foreign shores! Not merely limiting ourselves to the accessibility of academic knowledge, but to the veritable exposure that, goes into the creation of a global citizen; culminating in a universally relevant, socially comfortable and humane human resource!"
+      }
+     ],
+     "image": "/km/Group-96-2.png"
+    }
+   },
+   {
+    "id": "d13",
+    "type": "services",
+    "visible": true,
+    "data": {
+     "eyebrow": "OUR TOP SERVICES",
+     "title": "We Offers Citizenship & Immigration Services",
+     "cards": [
+      {
+       "title": "Abroad Admissions",
+       "text": "Every career-building scholar is entitled to our best career",
+       "image": "/km/yeah-full-length-view-travel-couple-rejoicing-while-holding-their-passport-tickets-standing-airport-hall-before-their-journey-stock-photo-1.png",
+       "link": "/abroad-admissions",
+       "tab": true
+      },
+      {
+       "title": "Domestic Admissions",
+       "text": "Every career-building scholar is entitled to our best career",
+       "image": "/km/Group-213.png",
+       "link": "/domestic-admission",
+       "tab": false
+      }
+     ]
+    }
+   },
+   {
+    "id": "d14",
+    "type": "stats",
+    "visible": true,
+    "data": {
+     "background": "/km/Group-234-3.png",
+     "images": [
+      "/km/Group-234.png",
+      "/km/Group-236.png",
+      "/km/Group-237.png",
+      "/km/Group-238.png"
+     ]
+    }
+   },
+   {
+    "id": "d15",
+    "type": "cta",
+    "visible": true,
+    "data": {
+     "icon": "/km/Group-159.png",
+     "title": "Most Trusted Visa & Immigration Agency!",
+     "buttonText": "Discover more",
+     "buttonLink": "/contact-us"
+    }
+   },
+   {
+    "id": "d16",
+    "type": "faq",
+    "visible": true,
+    "data": {
+     "eyebrow": "COMMON FAQS",
+     "title": "Frequently Asked Questions?",
+     "items": [
+      {
+       "q": "What We should do If our Visa get Rejection?",
+       "a": "There are many variations of passages the majority have suffered alteration in some fo injected humour, or randomised words believable."
+      },
+      {
+       "q": "What are the Benefits of Visa Consultancy?",
+       "a": "There are many variations of passages the majority have suffered alteration in some fo injected humour, or randomised words believable."
+      },
+      {
+       "q": "What is a Direct Immigration Services?",
+       "a": "There are many variations of passages the majority have suffered alteration in some fo injected humour, or randomised words believable."
+      }
+     ]
+    }
+   },
+   {
+    "id": "d17",
+    "type": "testimonial",
+    "visible": true,
+    "data": {
+     "quote": "Thank you for making the process of getting a Canada visa so easy. Your phone and email response was prompt and courteous. I received my passport with the visa one day earlier than I had anticipated.",
+     "name": "Akbar Ali",
+     "image": "/km/88b2c6e631d49ba71bf78403b96ec1a0.png"
+    }
+   }
+  ],
+  "updated_at": "2026-11-30T12:54:47.679457+00:00",
+  "updated_by": "admin@kmfoundation.co.in"
+ },
+ {
+  "slug": "services",
+  "data": [
+   {
+    "id": "d18",
+    "type": "pageHero",
+    "visible": true,
+    "data": {
+     "title": "Services",
+     "crumb": "SERVICES",
+     "image": "https://res.cloudinary.com/sikcrs7y/image/upload/v1796043261/km_foundation_services_banner_1920x600_red_white_black_ubfmqm.png"
+    }
+   },
+   {
+    "id": "d19",
+    "type": "services",
+    "visible": true,
+    "data": {
+     "eyebrow": "OUR TOP SERVICES",
+     "title": "We Offers Citizenship & Immigration Services",
+     "cards": [
+      {
+       "title": "Abroad Admissions",
+       "text": "Every career-building scholar is entitled to our best career",
+       "image": "/km/yeah-full-length-view-travel-couple-rejoicing-while-holding-their-passport-tickets-standing-airport-hall-before-their-journey-stock-photo-1.png",
+       "link": "/abroad-admissions",
+       "tab": true
+      },
+      {
+       "title": "Domestic Admissions",
+       "text": "Every career-building scholar is entitled to our best career",
+       "image": "/km/Group-213.png",
+       "link": "/domestic-admission",
+       "tab": false
+      }
+     ]
+    }
+   },
+   {
+    "id": "d20",
+    "type": "imageStrip",
+    "visible": true,
+    "data": {
+     "title": "AFFLIATED COLLEGES",
+     "image": "/km/Frame-5-1024x54.jpg"
+    }
+   },
+   {
+    "id": "d21",
+    "type": "stats",
+    "visible": true,
+    "data": {
+     "background": "/km/Group-234-3.png",
+     "images": [
+      "/km/Group-234.png",
+      "/km/Group-236.png",
+      "/km/Group-237.png",
+      "/km/Group-238.png"
+     ]
+    }
+   },
+   {
+    "id": "d22",
+    "type": "checklist",
+    "visible": true,
+    "data": {
+     "eyebrow": "OUR SUPPORT",
+     "title": "Post-Arrival Services",
+     "image": "/km/WhatsApp-Image-2025-03-05-at-4.59.27-PM.jpeg",
+     "items": [
+      "Airport Pickup",
+      "First-Day College Drop-off",
+      "Public Transport Guidance",
+      "Local Healthcare Guidance",
+      "Campus Orientation",
+      "Part-Time Job Assistance",
+      "SIM Card & Mobile Plan Assistance",
+      "Health Insurance Assistance"
+     ]
+    }
+   },
+   {
+    "id": "d23",
+    "type": "testimonial",
+    "visible": true,
+    "data": {
+     "quote": "Thank you for making the process of getting a Canada visa so easy. Your phone and email response was prompt and courteous. I received my passport with the visa one day earlier than I had anticipated.",
+     "name": "Akbar Ali",
+     "image": "/km/88b2c6e631d49ba71bf78403b96ec1a0.png"
+    }
+   }
+  ],
+  "updated_at": "2026-11-30T12:55:04.917368+00:00",
+  "updated_by": "admin@kmfoundation.co.in"
+ },
+ {
+  "slug": "careers",
+  "data": [
+   {
+    "id": "d39",
+    "type": "pageHero",
+    "visible": true,
+    "data": {
+     "title": "Careers",
+     "crumb": "Careers",
+     "image": "https://res.cloudinary.com/sikcrs7y/image/upload/v1796043260/km_foundation_careers_banner_1920x600_red_white_black_mduen0.png"
+    }
+   },
+   {
+    "id": "d40",
+    "type": "jobs",
+    "visible": true,
+    "data": {
+     "title": "FIND YOUR CAREER @",
+     "highlight": "KM FOUNDATION",
+     "jobs": [
+      {
+       "title": "Guest Relation Officer",
+       "location": "Bangalore",
+       "image": "/km/Group-92.png"
+      },
+      {
+       "title": "Public Relation Officer (PRO)",
+       "location": "Bangalore",
+       "image": "/km/Group-93.jpg"
+      },
+      {
+       "title": "French, Spanish, German Language Trainer",
+       "location": "Bangalore",
+       "image": "/km/Group-94.png"
+      },
+      {
+       "title": "Customer Support Officer",
+       "location": "Bangalore",
+       "image": "/km/Group-95.png"
+      },
+      {
+       "title": "IELTS, OET, PTE Trainer",
+       "location": "Idukki",
+       "image": "/km/Group-96-1.png"
+      },
+      {
+       "title": "Business Development Officer",
+       "location": "Idukki",
+       "image": "/km/Group-97-1.png"
+      },
+      {
+       "title": "Student Relation Officer",
+       "location": "Bangalore",
+       "image": "/km/Group-98.png"
+      }
+     ]
+    }
+   }
+  ],
+  "updated_at": "2026-11-30T12:55:24.160028+00:00",
+  "updated_by": "admin@kmfoundation.co.in"
+ },
+ {
+  "slug": "blog",
+  "data": [
+   {
+    "id": "d41",
+    "type": "pageHero",
+    "visible": true,
+    "data": {
+     "title": "Blogs",
+     "crumb": "Blogs",
+     "image": "https://res.cloudinary.com/sikcrs7y/image/upload/v1796043260/km_foundation_blogs_banner_1920x600_red_white_black_ueev4f.png"
+    }
+   },
+   {
+    "id": "d42",
+    "type": "blogGrid",
+    "visible": true,
+    "data": {
+     "eyebrow": "",
+     "title": "",
+     "posts": [
+      {
+       "title": "How to Ensure Direct for The Hassle-Free Visa Process",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-248.png",
+       "link": "/blog-page"
+      },
+      {
+       "title": "How to Ensure Direct for The Hassle-Free Visa Process",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-249.png",
+       "link": "/blog-page"
+      },
+      {
+       "title": "How to Ensure Direct for The Hassle-Free Visa Process",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-250.png",
+       "link": "/blog-page"
+      },
+      {
+       "title": "Study in Australia: The Ultimate Guide to Global Opportunities",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-251.png",
+       "link": "/blog-page"
+      },
+      {
+       "title": "How to Ensure Direct for The Hassle-Free Visa Process",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-252.png",
+       "link": "/blog-page"
+      },
+      {
+       "title": "How to Ensure Direct for The Hassle-Free Visa Process",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-254.png",
+       "link": "/blog-page"
+      },
+      {
+       "title": "How to Ensure Direct for The Hassle-Free Visa Process",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-255.png",
+       "link": "/blog-page"
+      },
+      {
+       "title": "How to Ensure Direct for The Hassle-Free Visa Process",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-256.png",
+       "link": "/blog-page"
+      },
+      {
+       "title": "How to Ensure Direct for The Hassle-Free Visa Process",
+       "author": "Nikesh Sharma",
+       "image": "/km/Group-257.png",
+       "link": "/blog-page"
+      }
+     ]
+    }
+   }
+  ],
+  "updated_at": "2026-11-30T12:55:40.881626+00:00",
+  "updated_by": "admin@kmfoundation.co.in"
+ },
+ {
+  "slug": "terms",
+  "data": [
+   {
+    "id": "d47",
+    "type": "legal",
+    "visible": true,
+    "data": {
+     "title": "Terms of use",
+     "paragraphs": [
+      "The contents of this web site are the property of Kmfoundation and are protected under the copyright laws. It is prohibited to capture, reproduce or reuse the contents of this site for commercial purposes. It is prohibited to capture, reproduce or reuse the contents of this site for offline distribution. Questions regarding use of this site for any reason other than academic program searching should be directed to the company:",
+      "KM Foundation Eductational Services",
+      "Email: info@kmfoundation.co.in",
+      "In addition, none of the content of this website will form any part of any contract between us or constitutes an offer by us. Specific disclaimers may apply in addition to certain content or parts of the site."
+     ],
+     "sections": [
+      {
+       "title": "Accuracy",
+       "body": "Although care has been taken in preparing the information contained in this document, Kmfoundation does not and cannot guarantee the accuracy thereof. Anyone using the information does so at their risk and shall be deemed to indemnify Kmfoundation from any and all injury or damage arising from such use."
+      },
+      {
+       "title": "Safety",
+       "body": "The Company does not warrant that use of the Website will be free from virus contamination. Users are advised to take adequate precautions to protect their equipment from such contamination. The Company provides external links as a service to users of its web site but does not accept responsibility for, or endorse the content or condition of, any linked site."
+      },
+      {
+       "title": "Completeness of Information",
+       "body": "Every effort is made to ensure information on this web site is up to date. However, Kmfoundation gives no warranty and accepts no responsibility for the completeness of the material; reserves the right at any time to make changes as it deems appropriate. No reliance should be made on the material. University details given on the website must be checked with the related university."
+      },
+      {
+       "title": "Data Submission",
+       "body": "Kmfoundation does not want to receive confidential or proprietary information from you through our website. Any material, information or other communication you may transmit or post to the website will be considered non-confidential and non proprietary. Kmfoundation and its designees will be free to copy, disclose, distribute, incorporate or otherwise use the communications in all data, images, sounds, text and other things embodied therein for any and all commercial or non-commercial purposes. You are prohibited from posting or transmitting to or from the site any unlawful, threatening, libelous, defamatory, obscene, pornographic, or other material that would violate any law. Information submitted/ contained on this website will be property of Kmfoundation and the Company reserves the right to use it for but not limited to Advising, Promotions and Events Subscriptions and Newsletters and Job Opportunities."
+      },
+      {
+       "title": "Copyright",
+       "body": "Kmfoundation claims copyright ownership of all material on this web site, unless expressly stated otherwise."
+      },
+      {
+       "title": "Variation of the Agreement",
+       "body": "antamonica reserves the right to change the terms, conditions and notices under which the Website is offered. Kmfoundation and the hosts of this site hereby exclude liability for any claims, losses, demands or damages of any kind whatsoever with respect to any information and/or services provided on our website including but not limited to direct, indirect, incidental or consequential loss or damages, compensatory damages or loss of profits or data whether based on a breach of contract or warranty, delict or tort (including negligence), product liability or otherwise."
+      }
+     ]
+    }
+   }
+  ],
+  "updated_at": "2026-11-30T14:52:24.441611+00:00",
+  "updated_by": "admin@kmfoundation.co.in"
+ }
+]

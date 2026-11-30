@@ -10,7 +10,11 @@ logger = logging.getLogger(__name__)
 
 # Emergent managed email proxy. Constant on purpose (survives deployment).
 EMAIL_BASE_URL = "https://integrations.emergentagent.com"
-EMAIL_KEY = os.environ["EMERGENT_EMAIL_KEY"]
+# Self-hosting: set RESEND_API_KEY + RESEND_FROM (a verified sender on your own Resend domain)
+# to send directly through your Resend account. Otherwise the Emergent managed proxy is used.
+EMAIL_KEY = os.environ.get("EMERGENT_EMAIL_KEY")
+RESEND_API_KEY = os.environ.get("RESEND_API_KEY")
+RESEND_FROM = os.environ.get("RESEND_FROM")
 EMAIL_FROM_NAME = os.environ["EMAIL_FROM_NAME"]
 EMAIL_REPLY_TO = os.environ.get("EMAIL_REPLY_TO")
 
@@ -90,6 +94,10 @@ def _assert_safe_email(subject: str, html: str) -> None:
 async def send_email(*, to: str, subject: str, html: str) -> str | None:
     """Internal helper. Recipient comes from server config, html from a server template."""
     _assert_safe_email(subject, html)
+    if RESEND_API_KEY:
+        return await _send_via_own_resend(to=to, subject=subject, html=html)
+    if not EMAIL_KEY:
+        raise RuntimeError("email_not_configured")
     payload = {"to": [to], "subject": subject, "html": html, "from_name": EMAIL_FROM_NAME}
     if EMAIL_REPLY_TO:
         payload["contact_email"] = EMAIL_REPLY_TO
@@ -110,4 +118,19 @@ async def send_email(*, to: str, subject: str, html: str) -> str | None:
         else:
             logger.error("Email send failed: %s %s", resp.status_code, resp.text)
         raise RuntimeError(code or f"http_{resp.status_code}")
+    return resp.json().get("id")
+
+
+async def _send_via_own_resend(*, to: str, subject: str, html: str) -> str | None:
+    if not RESEND_FROM:
+        raise RuntimeError("RESEND_FROM missing")
+    payload = {"from": f"{EMAIL_FROM_NAME} <{RESEND_FROM}>", "to": [to], "subject": subject, "html": html}
+    if EMAIL_REPLY_TO:
+        payload["reply_to"] = EMAIL_REPLY_TO
+    async with httpx.AsyncClient(timeout=30) as client:
+        resp = await client.post("https://api.resend.com/emails",
+                                 headers={"Authorization": f"Bearer {RESEND_API_KEY}"}, json=payload)
+    if resp.status_code >= 400:
+        logger.error("Resend send failed: %s %s", resp.status_code, resp.text)
+        raise RuntimeError(f"resend_http_{resp.status_code}")
     return resp.json().get("id")

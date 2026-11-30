@@ -89,3 +89,6 @@ android-sdk/
 credentials.json
 *.key
 .credentials
+
+backend/seed_data/enquiries.json
+deploy/.env

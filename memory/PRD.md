@@ -59,3 +59,9 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 - Pagination removed; all selected videos fill the playlist panel end to end (equal flex-1, hover grows)
 
 - Playlist bottom bars (title + current/play) removed; playlist fills its section: container mx-auto max-w-1500 min-h-640, panels 640px tall, no padding
+
+## Iteration 11 (2026-11-30) VPS self-hosting kit
+- deploy/: docker-compose (mongo, backend, frontend nginx, caddy auto-HTTPS), Caddyfile, .env.example, README.md guide
+- backend/Dockerfile, frontend/Dockerfile + nginx.conf (SPA fallback); prod build verified (yarn build ok)
+- email_service: optional RESEND_API_KEY + RESEND_FROM sends via own Resend account; else Emergent proxy (verified still sending)
+- backend/import_data.py + seed_data/content.json (current CMS content export)

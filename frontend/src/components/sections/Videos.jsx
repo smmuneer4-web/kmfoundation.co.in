@@ -2,19 +2,62 @@ import { useEffect, useState } from "react";
 import { Play, Youtube, X, Check } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useVideos } from "../../context/VideoContext";
-import { Stagger, StaggerItem, Reveal } from "../motion";
+import { Reveal } from "../motion";
 
-const Thumb = ({ id, className, alt }) => {
+// Measure black letterbox bars baked into a thumbnail (fraction of height, top & bottom).
+const measureBars = (img) => {
+  try {
+    const w = 64;
+    const h = Math.max(1, Math.round((img.naturalHeight / img.naturalWidth) * w));
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(img, 0, 0, w, h);
+    const px = ctx.getImageData(0, 0, w, h).data;
+    const dark = (y) => {
+      let sum = 0;
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        sum += px[i] + px[i + 1] + px[i + 2];
+      }
+      return sum / (w * 3) < 22;
+    };
+    let t = 0;
+    while (t < h / 3 && dark(t)) t++;
+    let b = 0;
+    while (b < h / 3 && dark(h - 1 - b)) b++;
+    return [t / h, b / h];
+  } catch {
+    return [0.12, 0.12];
+  }
+};
+
+export const Thumb = ({ id, className = "", alt }) => {
   const [src, setSrc] = useState(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
+  const [crop, setCrop] = useState(null);
   useEffect(() => {
     setSrc(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
+    setCrop(null);
   }, [id]);
+  const onLoad = (e) => {
+    const img = e.currentTarget;
+    if (img.naturalWidth <= 120) {
+      setSrc(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`);
+      return;
+    }
+    const [t, b] = measureBars(img);
+    const keep = Math.max(0.5, 1 - t - b - 0.02);
+    setCrop({ s: (1 / keep) * 1.04, y: t + b > 0 ? (t / (t + b)) * 100 : 50 });
+  };
   return (
     <img
       src={src}
       alt={alt}
+      crossOrigin="anonymous"
       className={className}
-      onLoad={(e) => e.currentTarget.naturalWidth <= 120 && setSrc(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}
+      style={crop ? { "--km-s": crop.s, transformOrigin: `50% ${crop.y}%` } : undefined}
+      onLoad={onLoad}
       onError={() => setSrc(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}
     />
   );
@@ -93,27 +136,26 @@ export const VideoList = ({ title }) => {
       )}
       {status === "loading" && <p className="font-inter text-white/80">Loading videos…</p>}
       {status === "error" && <p className="font-inter text-white/80">Videos are unavailable right now.</p>}
-      <Stagger className="km-scroll flex snap-x gap-5 overflow-x-auto pb-4" gap={0.06}>
+      <Reveal className="expand-gallery km-scroll" y={30}>
         {videos.map((v, i) => (
-          <StaggerItem key={v.id} className="w-[260px] shrink-0 snap-start sm:w-[320px]">
-            <button
-              onClick={() => pick(i)}
-              data-testid={`video-item-${i}`}
-              className={`gallery-item group relative block aspect-video w-full overflow-hidden text-left shadow-xl ${selected === i ? "ring-4 ring-white ring-offset-2 ring-offset-km-red" : ""}`}
-            >
-              <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt={v.title} loading="lazy" />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-              <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-km-red text-white shadow-lg transition-transform duration-500 group-hover:scale-110">
-                <Play className="ml-0.5 h-4 w-4" fill="currentColor" />
-              </span>
-              {selected === i && playing && <span className="absolute left-3 top-3 bg-km-red px-2 py-0.5 font-inter text-[11px] font-semibold uppercase text-white">Now playing</span>}
-              <span className="absolute inset-x-0 bottom-0 px-4 pb-4">
-                <h2 className="line-clamp-2 font-inter text-[15px] font-semibold leading-[24px] text-white">{v.title}</h2>
-              </span>
-            </button>
-          </StaggerItem>
+          <button
+            key={v.id}
+            onClick={() => pick(i)}
+            data-testid={`video-item-${i}`}
+            className={`gallery-item group text-left shadow-xl ${selected === i ? "is-active" : ""}`}
+          >
+            <Thumb id={v.id} alt={v.title} />
+            <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+            <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-km-red text-white shadow-lg transition-transform duration-500 group-hover:scale-110">
+              <Play className="ml-0.5 h-4 w-4" fill="currentColor" />
+            </span>
+            {selected === i && playing && <span className="absolute left-3 top-3 rounded bg-km-red px-2 py-0.5 font-inter text-[11px] font-semibold uppercase text-white">Now playing</span>}
+            <span className="km-g-title absolute inset-x-0 bottom-0 px-5 pb-5">
+              <h2 className="line-clamp-3 font-inter text-base lg:min-w-[220px] lg:text-lg font-semibold leading-[26px] text-white">{v.title}</h2>
+            </span>
+          </button>
         ))}
-      </Stagger>
+      </Reveal>
     </div>
   );
 };

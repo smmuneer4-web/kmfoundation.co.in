@@ -43,3 +43,7 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 
 ## Iteration 7 (2026-11-30)
 - YouTube video cards restyled as .gallery-item (full-bleed 16:9 mqdefault thumbnail, overlaid h2 title, 1.2s hover zoom 1.06, title lift)
+
+## Iteration 8 (2026-11-30)
+- Video list = expanding gallery (.expand-gallery 550px, flex-grow 3 on hover/active, 12px radius); mobile <768 horizontal snap cards
+- Thumbnails auto-crop baked black letterbox bars (canvas scan of i.ytimg.com, CORS ok) via --km-s scale + transform-origin

@@ -50,3 +50,6 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 
 ## Iteration 9 (2026-11-30)
 - Video gallery matches user template: .gallery-item.active (first/selected open), h2 title always visible on every card (small in collapsed, larger when active/hover)
+
+## Iteration 10 (2026-11-30)
+- YouTube section redesigned to user reference (Hyundai-style): dark section, white framed panel, 4 equal tall video panels per page with small top-left labels, clip-up reveal, red active bar; bottom split white (title) / grey (current title, Play video, prev/next pager 01/02). Mobile: swipe panels

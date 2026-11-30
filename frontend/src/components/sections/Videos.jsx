@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Play, Youtube, X, Check } from "lucide-react";
+import { Play, Youtube, X, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useVideos } from "../../context/VideoContext";
 import { Reveal } from "../motion";
@@ -121,42 +121,83 @@ export const PlayButton = ({ label }) => {
   );
 };
 
+const PER_PAGE = 4;
+
 export const VideoList = ({ title }) => {
   const { videos, selected, playing, pick, ensure, status } = useVideos();
+  const [page, setPage] = useState(0);
   useEffect(() => {
     ensure();
   }, [ensure]);
+  const pages = Math.max(1, Math.ceil(videos.length / PER_PAGE));
+  const shown = videos.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
+  const cur = videos[selected];
+  const go = (d) => setPage((p) => (p + d + pages) % pages);
   return (
-    <div className="relative mx-auto max-w-[1400px] px-6">
-      {title && (
-        <Reveal className="mb-8 flex items-center gap-3 text-white">
-          <Youtube className="h-7 w-7" />
-          <h3 className="font-inter text-2xl font-semibold">{title}</h3>
-        </Reveal>
-      )}
-      {status === "loading" && <p className="font-inter text-white/80">Loading videos…</p>}
-      {status === "error" && <p className="font-inter text-white/80">Videos are unavailable right now.</p>}
-      <Reveal className="expand-gallery km-scroll" y={30}>
-        {videos.map((v, i) => (
-          <button
-            key={v.id}
-            onClick={() => pick(i)}
-            data-testid={`video-item-${i}`}
-            className={`gallery-item group text-left shadow-xl ${selected === i ? "active" : ""}`}
+    <Reveal className="relative mx-auto max-w-[1330px] px-4 sm:px-6" y={40}>
+      <div className="overflow-hidden bg-white shadow-[0_40px_80px_rgba(0,0,0,0.45)]" data-testid="video-playlist">
+        {status === "loading" && <p className="p-10 font-inter text-[#777]">Loading videos…</p>}
+        {status === "error" && <p className="p-10 font-inter text-[#777]">Videos are unavailable right now.</p>}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={page}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+            className="km-scroll flex h-[420px] snap-x overflow-x-auto sm:h-[520px] lg:h-[600px] lg:overflow-hidden"
           >
-            <Thumb id={v.id} alt={v.title} />
-            <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-            <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-km-red text-white shadow-lg transition-transform duration-500 group-hover:scale-110">
-              <Play className="ml-0.5 h-4 w-4" fill="currentColor" />
-            </span>
-            {selected === i && playing && <span className="absolute left-3 top-3 rounded bg-km-red px-2 py-0.5 font-inter text-[11px] font-semibold uppercase text-white">Now playing</span>}
-            <span className="absolute inset-x-0 bottom-0 px-4 pb-5 sm:px-5">
-              <h2 className="line-clamp-3 font-inter font-semibold text-white">{v.title}</h2>
-            </span>
-          </button>
-        ))}
-      </Reveal>
-    </div>
+            {shown.map((v, k) => {
+              const i = page * PER_PAGE + k;
+              const active = selected === i;
+              return (
+                <motion.button
+                  key={v.id}
+                  onClick={() => pick(i)}
+                  data-testid={`video-item-${i}`}
+                  initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
+                  animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+                  transition={{ duration: 1, delay: k * 0.12, ease: [0.19, 1, 0.22, 1] }}
+                  className={`gallery-panel group relative h-full w-[72%] shrink-0 snap-start overflow-hidden text-left sm:w-[45%] lg:w-auto lg:flex-1 ${active ? "is-current" : ""}`}
+                >
+                  <Thumb id={v.id} alt={v.title} />
+                  <span className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/30 transition-opacity duration-500 group-hover:opacity-70" />
+                  <h2 className="absolute left-5 right-5 top-5 line-clamp-2 font-inter text-[13px] font-medium leading-5 text-white drop-shadow sm:text-sm">{v.title}</h2>
+                  <span className="absolute bottom-6 left-5 flex h-12 w-12 scale-90 items-center justify-center rounded-full bg-white/90 text-km-red opacity-0 shadow-lg transition-[opacity,transform] duration-500 group-hover:scale-100 group-hover:opacity-100">
+                    <Play className="ml-0.5 h-5 w-5" fill="currentColor" />
+                  </span>
+                  <span className={`absolute inset-x-0 bottom-0 h-1 origin-left bg-km-red transition-transform duration-700 ${active ? "scale-x-100" : "scale-x-0"}`} />
+                  {active && playing && <span className="absolute bottom-6 right-5 rounded bg-km-red px-2 py-0.5 font-inter text-[11px] font-semibold uppercase text-white">Now playing</span>}
+                </motion.button>
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
+        <div className="grid md:grid-cols-2">
+          <div className="bg-white px-6 py-8 sm:px-8 sm:py-10 lg:min-h-[176px]">
+            <div className="flex items-center gap-3">
+              <Youtube className="h-6 w-6 text-km-red" />
+              <h3 className="font-inter text-2xl font-semibold text-[#111] sm:text-3xl">{title || "Our Videos"}</h3>
+            </div>
+          </div>
+          <div className="flex flex-col justify-between gap-6 bg-[#e3e3e3] px-6 py-8 sm:px-8 sm:py-10">
+            <p className="line-clamp-2 font-inter text-[15px] leading-6 text-[#333]" data-testid="video-playlist-current">{cur?.title}</p>
+            <div className="flex items-center justify-between gap-4">
+              <button onClick={() => cur && pick(selected)} data-testid="video-playlist-play" className="inline-flex items-center gap-2 bg-km-red px-5 py-3 font-inter text-sm font-semibold text-white transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-km-redDark">
+                <Play className="h-4 w-4" fill="currentColor" /> Play video
+              </button>
+              {pages > 1 && (
+                <div className="flex items-center gap-3 font-inter text-sm text-[#555]">
+                  <button onClick={() => go(-1)} aria-label="Previous videos" data-testid="video-playlist-prev" className="flex h-10 w-10 items-center justify-center border border-[#bbb] transition-colors hover:border-km-red hover:bg-km-red hover:text-white"><ChevronLeft className="h-4 w-4" /></button>
+                  <span data-testid="video-playlist-page">{String(page + 1).padStart(2, "0")} / {String(pages).padStart(2, "0")}</span>
+                  <button onClick={() => go(1)} aria-label="Next videos" data-testid="video-playlist-next" className="flex h-10 w-10 items-center justify-center border border-[#bbb] transition-colors hover:border-km-red hover:bg-km-red hover:text-white"><ChevronRight className="h-4 w-4" /></button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </Reveal>
   );
 };
 

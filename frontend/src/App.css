@@ -218,3 +218,15 @@ body {
         line-height: 25px !important;
     }
 }
+
+.gallery-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(var(--km-s, 1.08));
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.gallery-panel:hover img {
+    transform: scale(calc(var(--km-s, 1.08) * 1.06));
+}

@@ -147,8 +147,8 @@ export const BenefitsS = ({ data }) => (
 );
 
 export const GalleryS = ({ data }) => (
-  <section data-testid="home-gallery" className="relative overflow-hidden bg-km-red py-14">
-    {data.background && <img src={data.background} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+  <section data-testid="home-gallery" className={`relative overflow-hidden py-14 ${data.useYoutube ? "bg-[#0d0d0d] py-20 lg:py-28" : "bg-km-red"}`}>
+    {data.background && <img src={data.background} alt="" className={`absolute inset-0 h-full w-full object-cover ${data.useYoutube ? "opacity-10 grayscale" : ""}`} />}
     {data.useYoutube ? (
       <VideoList title={data.title} />
     ) : (

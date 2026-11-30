@@ -4,6 +4,7 @@ import { TopBar } from "./TopBar";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { useContent } from "../../context/ContentContext";
+import { PAGE_LIST } from "../../cms/schemas";
 
 const WhatsAppIcon = () => (
   <svg viewBox="0 0 32 32" className="h-6 w-6" fill="currentColor" aria-hidden="true">
@@ -30,13 +31,19 @@ export const WhatsAppButton = () => {
 
 export default function Layout() {
   const { pathname } = useLocation();
+  const { getPage } = useContent();
+  const slug = (PAGE_LIST.find((p) => p[2] === pathname) || [])[0];
+  const first = slug ? getPage(slug).find((x) => x.visible !== false) : null;
+  const overlay = !!first && ["hero", "pageHero"].includes(first.type);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
   return (
     <div className="min-h-screen bg-white font-inter text-[#111]">
-      <TopBar />
-      <Header />
+      <div className="relative z-40">
+        <TopBar />
+        <Header overlay={overlay} />
+      </div>
       <main key={pathname} className="km-page-enter">
         <Outlet />
       </main>

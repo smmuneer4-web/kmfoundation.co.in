@@ -6,23 +6,88 @@ import { ChevronDown, Volume2, VolumeX } from "lucide-react";
 const EASE = [0.22, 1, 0.36, 1];
 const ytId = (url = "") => (url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
 
+let ytApi;
+const loadYT = () => {
+  if (window.YT?.Player) return Promise.resolve(window.YT);
+  if (!ytApi) {
+    ytApi = new Promise((resolve) => {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        prev?.();
+        resolve(window.YT);
+      };
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.body.appendChild(tag);
+    });
+  }
+  return ytApi;
+};
+
+/** YouTube background that loops forever (restarts just before the end screen). */
+const YouTubeLoop = ({ id, muted }) => {
+  const holder = useRef(null);
+  const player = useRef(null);
+  useEffect(() => {
+    let alive = true;
+    let timer;
+    const box = holder.current;
+    loadYT().then((YT) => {
+      if (!alive || !box) return;
+      const el = document.createElement("div");
+      box.appendChild(el);
+      player.current = new YT.Player(el, {
+        videoId: id,
+        host: "https://www.youtube.com",
+        playerVars: { autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: id, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, iv_load_policy: 3, origin: window.location.origin },
+        events: {
+          onReady: (e) => {
+            e.target.mute();
+            e.target.playVideo();
+            timer = setInterval(() => {
+              const p = player.current;
+              if (!p?.getDuration) return;
+              const d = p.getDuration();
+              if (d && p.getCurrentTime() >= d - 0.6) p.seekTo(0, true);
+              if (p.getPlayerState?.() === 2 || p.getPlayerState?.() === 0) p.playVideo();
+            }, 400);
+          },
+          onStateChange: (e) => {
+            if (e.data === 0) {
+              e.target.seekTo(0, true);
+              e.target.playVideo();
+            }
+          },
+        },
+      });
+    });
+    return () => {
+      alive = false;
+      clearInterval(timer);
+      player.current?.destroy?.();
+      player.current = null;
+      if (box) box.innerHTML = "";
+    };
+  }, [id]);
+  useEffect(() => {
+    const p = player.current;
+    if (!p?.mute) return;
+    if (muted) p.mute();
+    else p.unMute();
+  }, [muted]);
+  return (
+    <div className="km-yt pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2" data-testid="hero-youtube" ref={holder} />
+  );
+};
+
 const VideoBg = ({ url, muted }) => {
   const id = ytId(url);
   const ref = useRef(null);
   useEffect(() => {
     if (ref.current) ref.current.muted = muted;
   }, [muted]);
-  if (id)
-    return (
-      <iframe
-        title="hero video"
-        src={`https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&modestbranding=1&playsinline=1&rel=0`}
-        allow="autoplay; encrypted-media"
-        referrerPolicy="strict-origin-when-cross-origin"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[56.25vw] min-h-full w-[177.78vh] min-w-full -translate-x-1/2 -translate-y-1/2"
-      />
-    );
-  return <video ref={ref} src={url} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" data-testid="hero-video" />;
+  if (id) return <YouTubeLoop id={id} muted={muted} />;
+  return <video ref={ref} src={url} autoPlay muted loop playsInline onEnded={(e) => e.currentTarget.play()} className="absolute inset-0 h-full w-full object-cover" data-testid="hero-video" />;
 };
 
 const Slides = ({ images, index }) => (
@@ -69,7 +134,7 @@ export default function CinematicHero({ data }) {
   }, [hasVideo, images.length]);
 
   return (
-    <section ref={ref} data-testid="home-hero" className="relative flex h-[calc(100svh-46px-64px)] min-h-[520px] items-end overflow-hidden bg-black">
+    <section ref={ref} data-testid="home-hero" className="relative flex h-[calc(100svh-46px)] min-h-[520px] items-end overflow-hidden bg-black">
       <motion.div style={{ y }} className="absolute inset-0">
         {hasVideo ? <VideoBg url={data.videoUrl} muted={muted} /> : images.length > 0 && <Slides images={images} index={i % images.length} />}
       </motion.div>
@@ -115,7 +180,7 @@ export default function CinematicHero({ data }) {
           )
         )}
       </div>
-      {hasVideo && !ytId(data.videoUrl) && (
+      {hasVideo && (
         <button onClick={() => setMuted((m) => !m)} data-testid="hero-mute-toggle" aria-label={muted ? "Turn sound on" : "Turn sound off"} className="absolute bottom-[84px] right-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/50 bg-black/40 text-white backdrop-blur-md transition-[background-color,transform] duration-300 hover:scale-105 hover:bg-km-red sm:bottom-[96px] sm:right-8 sm:h-12 sm:w-12">
           {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
         </button>

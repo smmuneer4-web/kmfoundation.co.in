@@ -119,3 +119,17 @@ body {
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.6) transparent;
 }
+
+.km-yt iframe {
+    width: 100%;
+    height: 100%;
+}
+
+.km-slide-down {
+    animation: km-slide-down 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes km-slide-down {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}

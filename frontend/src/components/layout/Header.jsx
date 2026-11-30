@@ -5,10 +5,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { NAV } from "../../data/content";
 import { useContent } from "../../context/ContentContext";
 
-const linkCls = ({ isActive }) =>
-  `relative py-2 font-roboto text-[16px] font-medium text-black transition-colors duration-300 hover:text-km-red ${isActive ? "text-km-red" : ""}`;
+const mkLinkCls = (light) => ({ isActive }) =>
+  `relative py-2 font-roboto text-[16px] font-medium transition-colors duration-300 hover:text-km-red ${isActive ? "text-km-red" : light ? "text-white drop-shadow" : "text-black"}`;
 
-const DesktopItem = ({ item }) => {
+const DesktopItem = ({ item, light }) => {
+  const linkCls = mkLinkCls(light);
   const [open, setOpen] = useState(false);
   if (!item.children)
     return (
@@ -73,7 +74,7 @@ const MobileMenu = ({ onClose }) => (
   </motion.div>
 );
 
-export const Header = () => {
+export const Header = ({ overlay = false }) => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
@@ -86,26 +87,29 @@ export const Header = () => {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+  const clear = overlay && !scrolled && !open;
+  const pos = overlay
+    ? scrolled
+      ? "fixed inset-x-0 top-0 km-slide-down bg-white/95 shadow-[0_6px_24px_rgba(0,0,0,0.08)] backdrop-blur-md"
+      : `absolute inset-x-0 top-[46px] ${open ? "bg-white" : "bg-gradient-to-b from-black/35 to-transparent"}`
+    : `sticky top-0 bg-[#FAFAF8] ${scrolled ? "shadow-[0_6px_24px_rgba(0,0,0,0.08)]" : ""}`;
   return (
-    <header
-      data-testid="site-header"
-      className={`sticky top-0 z-40 bg-[#FAFAF8] transition-shadow duration-300 ${scrolled ? "shadow-[0_6px_24px_rgba(0,0,0,0.08)]" : ""}`}
-    >
+    <header data-testid="site-header" data-transparent={clear} className={`z-40 transition-[background-color,box-shadow] duration-300 ${pos}`}>
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 sm:px-10 lg:px-14">
         <Link to="/" data-testid="header-logo" className="py-2">
           <img
-            src={settings.logo}
+            src={clear ? settings.footerLogo || settings.logo : settings.logo}
             alt="KM Foundation Educational Services LLP"
             className={`w-auto transition-all duration-300 ${scrolled ? "h-10 sm:h-11" : "h-10 sm:h-12"}`}
           />
         </Link>
         <nav className="hidden items-center gap-7 lg:flex" data-testid="desktop-nav">
           {NAV.map((n) => (
-            <DesktopItem key={n.to} item={n} />
+            <DesktopItem key={n.to} item={n} light={clear} />
           ))}
         </nav>
         <button
-          className="p-2 lg:hidden"
+          className={`p-2 lg:hidden ${clear ? "text-white" : "text-black"}`}
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
           data-testid="mobile-menu-toggle"

@@ -57,3 +57,5 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 - Playlist panels: flex-grow 0.9s cubic-bezier(0.19,1,0.22,1) transition, hovered panel grows to 2x (desktop)
 
 - Pagination removed; all selected videos fill the playlist panel end to end (equal flex-1, hover grows)
+
+- Playlist bottom bars (title + current/play) removed; playlist fills its section: container mx-auto max-w-1500 min-h-640, panels 640px tall, no padding

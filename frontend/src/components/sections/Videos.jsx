@@ -126,14 +126,13 @@ export const VideoList = ({ title }) => {
   useEffect(() => {
     ensure();
   }, [ensure]);
-  const cur = videos[selected];
   return (
-    <Reveal className="relative mx-auto max-w-[1330px] px-4 sm:px-6" y={40}>
-      <div className="overflow-hidden bg-white shadow-[0_40px_80px_rgba(0,0,0,0.45)]" data-testid="video-playlist">
+    <Reveal className="relative mx-auto flex min-h-[640px] max-w-[1500px]" y={40}>
+      <div className="w-full overflow-hidden bg-black" data-testid="video-playlist">
         {status === "loading" && <p className="p-10 font-inter text-[#777]">Loading videos…</p>}
         {status === "error" && <p className="p-10 font-inter text-[#777]">Videos are unavailable right now.</p>}
           <div
-            className="km-scroll flex h-[420px] snap-x overflow-x-auto sm:h-[520px] lg:h-[600px] lg:overflow-hidden"
+            className="km-scroll flex h-[520px] snap-x overflow-x-auto sm:h-[640px] lg:overflow-hidden"
           >
             {videos.map((v, i) => {
               const k = i;
@@ -160,22 +159,6 @@ export const VideoList = ({ title }) => {
               );
             })}
           </div>
-        <div className="grid md:grid-cols-2">
-          <div className="bg-white px-6 py-8 sm:px-8 sm:py-10 lg:min-h-[176px]">
-            <div className="flex items-center gap-3">
-              <Youtube className="h-6 w-6 text-km-red" />
-              <h3 className="font-inter text-2xl font-semibold text-[#111] sm:text-3xl">{title || "Our Videos"}</h3>
-            </div>
-          </div>
-          <div className="flex flex-col justify-between gap-6 bg-[#e3e3e3] px-6 py-8 sm:px-8 sm:py-10">
-            <p className="line-clamp-2 font-inter text-[15px] leading-6 text-[#333]" data-testid="video-playlist-current">{cur?.title}</p>
-            <div className="flex items-center justify-between gap-4">
-              <button onClick={() => cur && pick(selected)} data-testid="video-playlist-play" className="inline-flex items-center gap-2 bg-km-red px-5 py-3 font-inter text-sm font-semibold text-white transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-km-redDark">
-                <Play className="h-4 w-4" fill="currentColor" /> Play video
-              </button>
-            </div>
-          </div>
-        </div>
       </div>
     </Reveal>
   );

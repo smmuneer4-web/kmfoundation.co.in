@@ -99,13 +99,7 @@ export default function CinematicHero({ data }) {
       </motion.div>
 
       <div className="absolute bottom-8 left-6 z-10 flex items-center gap-4 font-inter text-sm text-white/80 sm:left-auto sm:right-12 lg:right-[9.5%]">
-        {hasVideo ? (
-          !ytId(data.videoUrl) && (
-            <button onClick={() => setMuted((m) => !m)} data-testid="hero-mute-toggle" aria-label="Toggle sound" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 transition-colors hover:bg-white/15">
-              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-            </button>
-          )
-        ) : (
+        {!hasVideo && (
           images.length > 1 && (
             <>
               <span data-testid="hero-counter">{String((i % images.length) + 1).padStart(2, "0")}</span>
@@ -121,6 +115,11 @@ export default function CinematicHero({ data }) {
           )
         )}
       </div>
+      {hasVideo && !ytId(data.videoUrl) && (
+        <button onClick={() => setMuted((m) => !m)} data-testid="hero-mute-toggle" aria-label={muted ? "Turn sound on" : "Turn sound off"} className="absolute bottom-[84px] right-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/50 bg-black/40 text-white backdrop-blur-md transition-[background-color,transform] duration-300 hover:scale-105 hover:bg-km-red sm:bottom-[96px] sm:right-8 sm:h-12 sm:w-12">
+          {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+        </button>
+      )}
       <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity }} className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 text-white/70 sm:block">
         <ChevronDown className="h-6 w-6" />
       </motion.div>

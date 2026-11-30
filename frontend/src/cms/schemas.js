@@ -158,6 +158,7 @@ export const SETTINGS_FIELDS = [
   f("instagram", "Instagram link", "link"),
   f("linkedin", "LinkedIn link", "link"),
   f("youtubeChannelId", "YouTube channel ID (starts with UC…)"),
+  f("youtubeVideoIds", "YouTube videos to show on the website (tick to select)", "videos"),
   f("whatsapp", "WhatsApp number (digits with country code)"),
   f("tollFree", "Toll free number"),
   f("email", "Email"),

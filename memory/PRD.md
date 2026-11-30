@@ -25,3 +25,8 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 ## Backlog
 - P1: File upload for images/video (currently paste links)
 - P2: Draft preview before publish, content version history
+
+## Iteration 3 (2026-11-30)
+- Benefits section: background = selected YouTube video thumbnail (maxres→hq fallback); responsive play button plays video in place over the section (close X)
+- Video list shows only videos ticked in Admin > Site settings > "YouTube videos to show" (empty = all latest 15); picker with thumbnails & order numbers
+- Hero: sound on/off button at bottom-right of hero video (mp4 only; YouTube embeds play muted)

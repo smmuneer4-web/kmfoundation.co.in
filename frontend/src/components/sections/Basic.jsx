@@ -4,7 +4,7 @@ import { Reveal, Stagger, StaggerItem, ClipReveal, ParallaxBg } from "../motion"
 import { Eyebrow, SectionTitle } from "../common/Eyebrow";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
 import { PageHero } from "../common/PageHero";
-import { VideoStage, VideoList } from "./Videos";
+import { VideoBackdrop, PlayButton, VideoList } from "./Videos";
 
 export const SmartLink = ({ to, children, ...rest }) => {
   if (!to) return <div {...rest}>{children}</div>;
@@ -111,8 +111,8 @@ export const BenefitsS = ({ data }) => (
   <section data-testid="benefits-section" className="relative">
     <img src="/km/services-two-shape-1-3.png" alt="" className="block w-full bg-km-soft" />
     <div className="relative min-h-[640px] overflow-hidden">
-      {data.image && <ParallaxBg src={data.image} strength={100} />}
-      <div className="absolute inset-0 bg-black/30" />
+      {data.showVideo ? <VideoBackdrop fallbackImage={data.image} /> : data.image && <ParallaxBg src={data.image} strength={100} />}
+      <div className="pointer-events-none absolute inset-0 bg-black/30" />
       <div className="relative mx-auto flex min-h-[640px] max-w-[1500px] flex-col justify-between gap-10 px-6 py-16 lg:flex-row lg:items-end lg:px-12">
         <Reveal x={-50} y={0} className="w-full max-w-[580px] border-[3px] border-white bg-white p-3 shadow-2xl">
           <div className="border-2 border-[#777] p-8 sm:p-10">
@@ -128,9 +128,8 @@ export const BenefitsS = ({ data }) => (
           </div>
         </Reveal>
         {data.showVideo ? (
-          <Reveal delay={0.2} className="flex w-full flex-col items-stretch text-white lg:w-auto lg:items-end">
-            <VideoStage fallbackText={data.sideText} />
-            {data.sideText && <p className="mt-6 font-inter text-2xl font-medium sm:text-3xl lg:text-right">{data.sideText}</p>}
+          <Reveal delay={0.2}>
+            <PlayButton label={data.sideText} />
           </Reveal>
         ) : (
           data.sideText && (

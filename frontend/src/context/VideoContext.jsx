@@ -7,7 +7,7 @@ const VideoContext = createContext(null);
 export const VideoProvider = ({ children }) => {
   const { settings } = useContent();
   const channel = settings.youtubeChannelId;
-  const [videos, setVideos] = useState([]);
+  const [allVideos, setAllVideos] = useState([]);
   const [status, setStatus] = useState("idle");
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -19,7 +19,7 @@ export const VideoProvider = ({ children }) => {
     setStatus("loading");
     try {
       const { data } = await api.get("/youtube/videos", { params: { channel_id: channel } });
-      setVideos(data);
+      setAllVideos(data);
       setStatus("ready");
     } catch {
       setStatus("error");
@@ -37,6 +37,9 @@ export const VideoProvider = ({ children }) => {
     if (wanted.current) load();
   }, [load]);
 
+  const chosen = settings.youtubeVideoIds || [];
+  const videos = chosen.length ? chosen.map((id) => allVideos.find((v) => v.id === id)).filter(Boolean) : allVideos;
+
   const pick = (i) => {
     setSelected(i);
     setPlaying(true);
@@ -44,7 +47,7 @@ export const VideoProvider = ({ children }) => {
   };
 
   return (
-    <VideoContext.Provider value={{ videos, status, selected, playing, setPlaying, pick, ensure, stageRef }}>
+    <VideoContext.Provider value={{ videos, allVideos, status, selected, playing, setPlaying, pick, ensure, stageRef }}>
       {children}
     </VideoContext.Provider>
   );

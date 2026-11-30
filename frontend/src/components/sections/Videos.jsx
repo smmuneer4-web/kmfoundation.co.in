@@ -1,51 +1,79 @@
-import { useEffect } from "react";
-import { Play, Youtube } from "lucide-react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { Play, Youtube, X, Check } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useVideos } from "../../context/VideoContext";
 import { Stagger, StaggerItem, Reveal } from "../motion";
 
-export const VideoStage = ({ fallbackText }) => {
-  const { videos, selected, playing, setPlaying, ensure, stageRef, status } = useVideos();
+const Thumb = ({ id, className, alt }) => {
+  const [src, setSrc] = useState(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
+  useEffect(() => {
+    setSrc(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`);
+  }, [id]);
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={className}
+      onLoad={(e) => e.currentTarget.naturalWidth <= 120 && setSrc(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}
+      onError={() => setSrc(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`)}
+    />
+  );
+};
+
+/** Full-section background: selected video's thumbnail; plays in place. */
+export const VideoBackdrop = ({ fallbackImage }) => {
+  const { videos, selected, playing, setPlaying, ensure, stageRef } = useVideos();
   useEffect(() => {
     ensure();
   }, [ensure]);
   const v = videos[selected];
   return (
-    <div ref={stageRef} data-testid="video-stage" className="relative aspect-video w-full overflow-hidden bg-black shadow-2xl lg:w-[560px] xl:w-[680px]">
-      {v && playing ? (
-        <iframe
-          key={v.id}
-          title={v.title}
-          src={`https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&origin=${encodeURIComponent(window.location.origin)}`}
-          referrerPolicy="strict-origin-when-cross-origin"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-          className="absolute inset-0 h-full w-full"
-          data-testid="video-player"
-        />
-      ) : (
-        <button
-          type="button"
-          onClick={() => v && setPlaying(true)}
-          disabled={!v}
-          data-testid="explore-globe-play"
-          className="group absolute inset-0 flex h-full w-full items-center justify-center"
-        >
-          {v && <img src={v.thumbnail} alt={v.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
-          <span className="absolute inset-0 bg-black/35" />
-          <span className="km-pulse relative flex h-14 w-14 items-center justify-center rounded-full border-[6px] border-white/30 bg-km-red text-white transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20 sm:border-8 lg:h-24 lg:w-24 lg:border-[10px]">
-            <Play className="ml-1 h-6 w-6 sm:h-8 sm:w-8" fill="currentColor" />
-          </span>
-          <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-4 pb-3 pt-10 text-left font-inter text-sm font-medium text-white sm:px-6 sm:pb-5 sm:text-lg">
-            {v ? v.title : status === "error" ? "Videos are unavailable right now" : fallbackText}
-          </span>
-        </button>
-      )}
-      {v && (
-        <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" data-testid="video-open-youtube" className="absolute right-2 top-2 z-10 bg-black/60 px-2.5 py-1 font-inter text-[11px] font-medium text-white transition-colors hover:bg-km-red">
-          Watch on YouTube
-        </a>
-      )}
+    <div ref={stageRef} className="absolute inset-0" data-testid="video-stage">
+      <AnimatePresence>
+        <motion.div key={v?.id || "fallback"} initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.2 }} className="absolute inset-0">
+          {v ? <Thumb id={v.id} alt={v.title} className="h-full w-full object-cover" /> : fallbackImage && <img src={fallbackImage} alt="" className="h-full w-full object-cover" />}
+        </motion.div>
+      </AnimatePresence>
+      <AnimatePresence>
+        {v && playing && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 z-30 bg-black" data-testid="video-player-wrap">
+            <iframe
+              key={v.id}
+              title={v.title}
+              src={`https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&origin=${encodeURIComponent(window.location.origin)}`}
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full"
+              data-testid="video-player"
+            />
+            <button onClick={() => setPlaying(false)} aria-label="Close video" data-testid="video-close" className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white transition-colors hover:bg-km-red sm:right-5 sm:top-5">
+              <X className="h-5 w-5" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export const PlayButton = ({ label }) => {
+  const { videos, selected, setPlaying } = useVideos();
+  const v = videos[selected];
+  return (
+    <div className="flex flex-col items-start text-white lg:items-end lg:text-right">
+      <button
+        type="button"
+        onClick={() => v && setPlaying(true)}
+        disabled={!v}
+        aria-label="Play video"
+        data-testid="explore-globe-play"
+        className="km-pulse relative flex h-16 w-16 items-center justify-center rounded-full border-[6px] border-white/30 bg-km-red transition-transform duration-300 hover:scale-110 disabled:opacity-60 sm:h-20 sm:w-20 sm:border-8 lg:h-24 lg:w-24 lg:border-[10px]"
+      >
+        <Play className="ml-1 h-6 w-6 sm:h-8 sm:w-8" fill="currentColor" />
+      </button>
+      {label && <p className="mt-6 max-w-xs font-inter text-2xl font-medium sm:mt-8 sm:text-3xl">{label}</p>}
+      {v && <p className="mt-2 max-w-sm font-inter text-sm text-white/80" data-testid="video-selected-title">{v.title}</p>}
     </div>
   );
 };
@@ -74,15 +102,41 @@ export const VideoList = ({ title }) => {
                 <span className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-km-red text-white"><Play className="ml-0.5 h-5 w-5" fill="currentColor" /></span>
                 </span>
-                {selected === i && playing && (
-                  <motion.span layoutId="now-playing" className="absolute left-2 top-2 bg-km-red px-2 py-0.5 font-inter text-[11px] font-semibold uppercase text-white">Now playing</motion.span>
-                )}
+                {selected === i && playing && <span className="absolute left-2 top-2 bg-km-red px-2 py-0.5 font-inter text-[11px] font-semibold uppercase text-white">Now playing</span>}
               </div>
               <p className="line-clamp-2 h-[52px] px-3 py-2 font-inter text-[13px] font-medium leading-[18px] text-[#222]">{v.title}</p>
             </button>
           </StaggerItem>
         ))}
       </Stagger>
+    </div>
+  );
+};
+
+/** Admin: tick which channel videos appear on the site (order = tick order). */
+export const VideoPicker = ({ value = [], onChange, testId }) => {
+  const { allVideos, ensure, status } = useVideos();
+  useEffect(() => {
+    ensure();
+  }, [ensure]);
+  const toggle = (id) => onChange(value.includes(id) ? value.filter((x) => x !== id) : [...value, id]);
+  return (
+    <div>
+      <p className="mb-2 text-xs text-[#888]">{value.length ? `${value.length} selected — shown in the order you ticked them.` : "None ticked — all latest channel videos are shown."}</p>
+      {status === "error" && <p className="text-sm text-km-red">Could not load videos. Check the channel ID and save first.</p>}
+      <div className="grid max-h-[420px] grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 lg:grid-cols-4">
+        {allVideos.map((v) => {
+          const n = value.indexOf(v.id);
+          return (
+            <button type="button" key={v.id} onClick={() => toggle(v.id)} data-testid={`${testId}-${v.id}`} className={`relative border-2 text-left transition-colors ${n >= 0 ? "border-km-red" : "border-transparent"}`}>
+              <img src={v.thumbnail} alt="" className="aspect-video w-full object-cover" />
+              <p className="line-clamp-2 p-1.5 text-[11px] leading-4">{v.title}</p>
+              {n >= 0 && <span className="absolute right-1 top-1 flex h-6 min-w-6 items-center justify-center gap-0.5 rounded-full bg-km-red px-1.5 text-[11px] font-bold text-white"><Check className="h-3 w-3" />{n + 1}</span>}
+            </button>
+          );
+        })}
+      </div>
+      {value.length > 0 && <button type="button" onClick={() => onChange([])} className="mt-2 text-xs text-km-red underline" data-testid={`${testId}-clear`}>Clear selection (show all)</button>}
     </div>
   );
 };

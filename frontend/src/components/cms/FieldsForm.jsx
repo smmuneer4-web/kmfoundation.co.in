@@ -4,6 +4,7 @@ import { Textarea } from "../ui/textarea";
 import { Switch } from "../ui/switch";
 import { Label } from "../ui/label";
 import { Button } from "../ui/button";
+import { VideoPicker } from "../sections/Videos";
 
 const move = (arr, i, d) => {
   const j = i + d;
@@ -77,7 +78,8 @@ export function FieldsForm({ fields, value = {}, onChange, testId = "field" }) {
         return (
           <div key={f.key} className={f.kind === "bool" ? "flex items-center justify-between gap-4" : ""}>
             <Label className="mb-1.5 block text-[13px] font-medium text-[#444]">{f.label}</Label>
-            {f.kind === "list" ? <ListField field={f} value={value[f.key]} onChange={set(f.key)} testId={id} />
+            {f.kind === "videos" ? <VideoPicker value={value[f.key]} onChange={set(f.key)} testId={id} />
+              : f.kind === "list" ? <ListField field={f} value={value[f.key]} onChange={set(f.key)} testId={id} />
               : f.kind === "items" ? <ItemsField field={f} value={value[f.key]} onChange={set(f.key)} testId={id} />
               : <Single kind={f.kind} value={value[f.key]} onChange={set(f.key)} testId={id} />}
           </div>

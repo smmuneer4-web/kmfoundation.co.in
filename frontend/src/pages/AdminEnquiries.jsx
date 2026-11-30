@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { toast } from "sonner";
-import { LogOut, Mail, Phone, RefreshCw, Search, Inbox } from "lucide-react";
+import { Mail, Phone, RefreshCw, Search, Inbox } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { api, formatApiError } from "../lib/api";
-import { IMG_LOGO } from "./adminShared";
+import { AdminShell } from "../components/cms/AdminShell";
 import { Input } from "../components/ui/input";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
@@ -41,7 +41,7 @@ const EnquiryCard = ({ e, onStatus }) => (
 );
 
 export default function AdminEnquiries() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
@@ -78,14 +78,7 @@ export default function AdminEnquiries() {
   if (user === false) return <Navigate to="/admin" replace />;
 
   return (
-    <div className="min-h-screen bg-km-soft font-inter" data-testid="admin-enquiries-page">
-      <header className="flex items-center justify-between border-b bg-white px-6 py-4">
-        <Link to="/"><img src={IMG_LOGO} alt="KM Foundation" className="h-11 w-auto" /></Link>
-        <div className="flex items-center gap-4">
-          <span className="hidden text-sm text-[#666] sm:inline">{user.email}</span>
-          <Button variant="outline" onClick={logout} className="rounded-none" data-testid="admin-logout"><LogOut className="mr-2 h-4 w-4" />Logout</Button>
-        </div>
-      </header>
+    <AdminShell testId="admin-enquiries-page">
       <main className="mx-auto max-w-5xl px-6 py-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -117,6 +110,6 @@ export default function AdminEnquiries() {
           {shown.map((e) => <EnquiryCard key={e.id} e={e} onStatus={onStatus} />)}
         </div>
       </main>
-    </div>
+    </AdminShell>
   );
 }

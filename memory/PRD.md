@@ -16,3 +16,12 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 - P1: Real blog article pages; replace filler text/testimonials with real content
 - P1: Change admin password from default; WhatsApp number confirmation
 - P2: SEO meta per page, Google Map embed, CSV export of enquiries
+
+## Iteration 2 (2026-11-30)
+- Header reduced (logo h-12, py-2)
+- CMS admin panel at /admin/content: Site settings + all 10 pages; edit all text/images (paste links), add (24 section types), hide, reorder, duplicate, remove sections; Save & publish; Reset to original. Backend: GET /api/content, PUT /api/admin/content/{slug} (auth). Defaults in src/cms/defaults.js, schemas in src/cms/schemas.js, renderer registry in src/cms/registry.js
+- Cinematic home hero: video (mp4/YouTube link from admin) or image slideshow with slow Ken Burns zoom, letterbox open, grain, word reveal, progress dots
+- YouTube: backend GET /api/youtube/videos?channel_id= (public RSS, 15 latest, 30-min cache); channel UC_3hNVLbxSMIqCZyw1rHbCA (@kmfoundation786) set in Site settings; red band lists videos, benefits section plays selected video with responsive play button
+## Backlog
+- P1: File upload for images/video (currently paste links)
+- P2: Draft preview before publish, content version history

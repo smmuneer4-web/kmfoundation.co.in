@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { NAV, IMG } from "../../data/content";
+import { NAV } from "../../data/content";
+import { useContent } from "../../context/ContentContext";
 
 const linkCls = ({ isActive }) =>
   `relative py-2 font-roboto text-[16px] font-medium text-black transition-colors duration-300 hover:text-km-red ${isActive ? "text-km-red" : ""}`;
@@ -76,6 +77,7 @@ export const Header = () => {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const { settings } = useContent();
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -90,11 +92,11 @@ export const Header = () => {
       className={`sticky top-0 z-40 bg-[#FAFAF8] transition-shadow duration-300 ${scrolled ? "shadow-[0_6px_24px_rgba(0,0,0,0.08)]" : ""}`}
     >
       <div className="mx-auto flex max-w-[1600px] items-center justify-between px-5 sm:px-10 lg:px-14">
-        <Link to="/" data-testid="header-logo" className="py-3">
+        <Link to="/" data-testid="header-logo" className="py-2">
           <img
-            src={IMG("KM-Logo-1024x246.png")}
+            src={settings.logo}
             alt="KM Foundation Educational Services LLP"
-            className={`w-auto transition-all duration-300 ${scrolled ? "h-12 sm:h-16" : "h-12 sm:h-[88px]"}`}
+            className={`w-auto transition-all duration-300 ${scrolled ? "h-10 sm:h-11" : "h-10 sm:h-12"}`}
           />
         </Link>
         <nav className="hidden items-center gap-7 lg:flex" data-testid="desktop-nav">

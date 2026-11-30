@@ -33,6 +33,7 @@ INDEXES: dict[str, list[IndexModel]] = {
     "enquiries": [IndexModel([("created_at", DESCENDING)], name="created_desc")],
     "users": [IndexModel([("email", ASCENDING)], name="email", unique=True)],
     "login_attempts": [IndexModel([("identifier", ASCENDING)], name="identifier")],
+    "content": [IndexModel([("slug", ASCENDING)], name="slug", unique=True)],
 }
 
 
@@ -154,6 +155,76 @@ async def update_enquiry(enquiry_id: str, body: EnquiryStatus, user=Depends(get_
     if not doc:
         raise HTTPException(status_code=404, detail="Enquiry not found")
     return Enquiry.from_mongo(doc)
+
+
+# ---------- CMS content ----------
+CONTENT_SLUGS = {"settings", "home", "about", "services", "abroad", "domestic", "careers", "blog", "contact", "privacy", "terms"}
+
+
+class ContentIn(BaseModel):
+    data: dict | list
+
+
+@api_router.get("/content")
+async def get_content():
+    docs = await db.content.find({}, {"_id": 0, "slug": 1, "data": 1}).to_list(50)
+    return {d["slug"]: d["data"] for d in docs if d.get("slug") in CONTENT_SLUGS}
+
+
+@api_router.put("/admin/content/{slug}")
+async def save_content(slug: str, body: ContentIn, user=Depends(get_current_user)):
+    if slug not in CONTENT_SLUGS:
+        raise HTTPException(status_code=404, detail="Unknown page")
+    if slug == "settings" and not isinstance(body.data, dict):
+        raise HTTPException(status_code=422, detail="Settings must be an object")
+    if slug != "settings" and not isinstance(body.data, list):
+        raise HTTPException(status_code=422, detail="Page must be a list of sections")
+    await db.content.update_one(
+        {"slug": slug},
+        {"$set": {"data": body.data, "updated_at": datetime.now(timezone.utc).isoformat(), "updated_by": user["email"]}},
+        upsert=True,
+    )
+    return {"ok": True, "slug": slug}
+
+
+# ---------- YouTube channel videos (public RSS feed, no key) ----------
+import time
+import re as _re
+import xml.etree.ElementTree as ET
+import httpx
+
+_YT_CACHE: dict[str, tuple[float, list]] = {}
+_YT_NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015", "media": "http://search.yahoo.com/mrss/"}
+
+
+@api_router.get("/youtube/videos")
+async def youtube_videos(channel_id: str = Query(..., min_length=10, max_length=40)):
+    if not _re.fullmatch(r"UC[\w-]{20,30}", channel_id):
+        raise HTTPException(status_code=422, detail="Invalid YouTube channel id")
+    cached = _YT_CACHE.get(channel_id)
+    if cached and time.time() - cached[0] < 1800:
+        return cached[1]
+    try:
+        async with httpx.AsyncClient(timeout=15) as http:
+            r = await http.get("https://www.youtube.com/feeds/videos.xml", params={"channel_id": channel_id})
+        r.raise_for_status()
+        root = ET.fromstring(r.text)
+    except Exception as exc:
+        logger.error("YouTube feed failed: %s", exc)
+        raise HTTPException(status_code=502, detail="Could not load YouTube videos")
+    videos = []
+    for e in root.findall("a:entry", _YT_NS):
+        vid = e.findtext("yt:videoId", default="", namespaces=_YT_NS)
+        if not vid:
+            continue
+        videos.append({
+            "id": vid,
+            "title": e.findtext("a:title", default="", namespaces=_YT_NS),
+            "published": e.findtext("a:published", default="", namespaces=_YT_NS),
+            "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+        })
+    _YT_CACHE[channel_id] = (time.time(), videos)
+    return videos
 
 
 # ---------- Auth ----------

@@ -3,7 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { TopBar } from "./TopBar";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
-import { CONTACT } from "../../data/content";
+import { useContent } from "../../context/ContentContext";
 
 const WhatsAppIcon = () => (
   <svg viewBox="0 0 32 32" className="h-6 w-6" fill="currentColor" aria-hidden="true">
@@ -11,9 +11,12 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
-export const WhatsAppButton = () => (
+export const WhatsAppButton = () => {
+  const { settings } = useContent();
+  if (!settings.whatsapp) return null;
+  return (
   <a
-    href={`https://wa.me/${CONTACT.whatsapp}`}
+    href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}
     target="_blank"
     rel="noopener noreferrer"
     data-testid="whatsapp-chat-button"
@@ -22,7 +25,8 @@ export const WhatsAppButton = () => (
     <WhatsAppIcon />
     <span>Chat Now</span>
   </a>
-);
+  );
+};
 
 export default function Layout() {
   const { pathname } = useLocation();

@@ -10,7 +10,7 @@ export const SECTION_SCHEMAS = {
       f("title", "Headline", "textarea"),
       f("subtitle", "Sub text", "textarea"),
       f("videoUrl", "Background video link (mp4 or YouTube) – leave empty to use images", "video"),
-      f("images", "Background images (slow cinematic zoom)", "list", { of: "image" }),
+      f("images", "Background images (slow cinematic zoom) – best size: 1920 × 1080 px", "list", { of: "image" }),
       f("buttonText", "Button text (optional)"),
       f("buttonLink", "Button link", "link"),
     ],
@@ -18,7 +18,7 @@ export const SECTION_SCHEMAS = {
   },
   pageHero: {
     label: "Page banner",
-    fields: [f("title", "Title"), f("crumb", "Breadcrumb text"), f("image", "Background image", "image")],
+    fields: [f("title", "Title"), f("crumb", "Breadcrumb text"), f("image", "Background image (best size: 1920 × 600 px, landscape)", "image")],
     defaults: { title: "Page title", crumb: "PAGE", image: "/km/Group-232.jpg" },
   },
   about: {

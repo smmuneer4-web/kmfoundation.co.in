@@ -30,3 +30,6 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 - Benefits section: background = selected YouTube video thumbnail (maxres→hq fallback); responsive play button plays video in place over the section (close X)
 - Video list shows only videos ticked in Admin > Site settings > "YouTube videos to show" (empty = all latest 15); picker with thumbnails & order numbers
 - Hero: sound on/off button at bottom-right of hero video (mp4 only; YouTube embeds play muted)
+
+## Iteration 4 (2026-11-30)
+- Page banners now keep a 1920x600 shape (aspect 3.2:1, min 280px tall) with no parallax/zoom crop, so a 1920x600 image shows in full on desktop; overlay lightened to 35%

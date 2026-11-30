@@ -1,12 +1,19 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ParallaxBg } from "../motion";
 import { IMG } from "../../data/content";
 
 export const PageHero = ({ title, crumbs, image, testId }) => (
-  <section data-testid={testId || "page-hero"} className="relative flex h-[340px] items-center justify-center overflow-hidden bg-km-ink sm:h-[460px] lg:h-[552px]">
-    <ParallaxBg src={image} strength={120} />
-    <div className="absolute inset-0 bg-black/45" />
+  <section data-testid={testId || "page-hero"} className="relative flex aspect-[1920/600] min-h-[280px] w-full items-center justify-center overflow-hidden bg-km-ink">
+    <motion.img
+      src={image}
+      alt=""
+      initial={{ opacity: 0, scale: 1.04 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+      className="absolute inset-0 h-full w-full object-cover object-center"
+      data-testid="page-hero-image"
+    />
+    <div className="absolute inset-0 bg-black/35" />
     <div className="relative z-10 px-6 text-center text-white">
       <motion.img
         src={IMG("image-2.png")}

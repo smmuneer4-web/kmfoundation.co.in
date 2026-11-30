@@ -142,7 +142,7 @@ export const VideoList = ({ title }) => {
             key={v.id}
             onClick={() => pick(i)}
             data-testid={`video-item-${i}`}
-            className={`gallery-item group text-left shadow-xl ${selected === i ? "is-active" : ""}`}
+            className={`gallery-item group text-left shadow-xl ${selected === i ? "active" : ""}`}
           >
             <Thumb id={v.id} alt={v.title} />
             <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
@@ -150,8 +150,8 @@ export const VideoList = ({ title }) => {
               <Play className="ml-0.5 h-4 w-4" fill="currentColor" />
             </span>
             {selected === i && playing && <span className="absolute left-3 top-3 rounded bg-km-red px-2 py-0.5 font-inter text-[11px] font-semibold uppercase text-white">Now playing</span>}
-            <span className="km-g-title absolute inset-x-0 bottom-0 px-5 pb-5">
-              <h2 className="line-clamp-3 font-inter text-base lg:min-w-[220px] lg:text-lg font-semibold leading-[26px] text-white">{v.title}</h2>
+            <span className="absolute inset-x-0 bottom-0 px-4 pb-5 sm:px-5">
+              <h2 className="line-clamp-3 font-inter font-semibold text-white">{v.title}</h2>
             </span>
           </button>
         ))}

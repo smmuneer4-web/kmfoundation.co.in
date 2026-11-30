@@ -47,3 +47,6 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 ## Iteration 8 (2026-11-30)
 - Video list = expanding gallery (.expand-gallery 550px, flex-grow 3 on hover/active, 12px radius); mobile <768 horizontal snap cards
 - Thumbnails auto-crop baked black letterbox bars (canvas scan of i.ytimg.com, CORS ok) via --km-s scale + transform-origin
+
+## Iteration 9 (2026-11-30)
+- Video gallery matches user template: .gallery-item.active (first/selected open), h2 title always visible on every card (small in collapsed, larger when active/hover)

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Play, Youtube, X, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { Play, Youtube, X, Check } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useVideos } from "../../context/VideoContext";
 import { Reveal } from "../motion";
@@ -121,34 +121,22 @@ export const PlayButton = ({ label }) => {
   );
 };
 
-const PER_PAGE = 4;
-
 export const VideoList = ({ title }) => {
   const { videos, selected, playing, pick, ensure, status } = useVideos();
-  const [page, setPage] = useState(0);
   useEffect(() => {
     ensure();
   }, [ensure]);
-  const pages = Math.max(1, Math.ceil(videos.length / PER_PAGE));
-  const shown = videos.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
   const cur = videos[selected];
-  const go = (d) => setPage((p) => (p + d + pages) % pages);
   return (
     <Reveal className="relative mx-auto max-w-[1330px] px-4 sm:px-6" y={40}>
       <div className="overflow-hidden bg-white shadow-[0_40px_80px_rgba(0,0,0,0.45)]" data-testid="video-playlist">
         {status === "loading" && <p className="p-10 font-inter text-[#777]">Loading videos…</p>}
         {status === "error" && <p className="p-10 font-inter text-[#777]">Videos are unavailable right now.</p>}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={page}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
+          <div
             className="km-scroll flex h-[420px] snap-x overflow-x-auto sm:h-[520px] lg:h-[600px] lg:overflow-hidden"
           >
-            {shown.map((v, k) => {
-              const i = page * PER_PAGE + k;
+            {videos.map((v, i) => {
+              const k = i;
               const active = selected === i;
               return (
                 <motion.button
@@ -157,7 +145,7 @@ export const VideoList = ({ title }) => {
                   data-testid={`video-item-${i}`}
                   initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
                   animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                  transition={{ duration: 1, delay: k * 0.12, ease: [0.19, 1, 0.22, 1] }}
+                  transition={{ duration: 1, delay: k * 0.08, ease: [0.19, 1, 0.22, 1] }}
                   className={`gallery-panel group relative h-full w-[72%] shrink-0 snap-start overflow-hidden text-left sm:w-[45%] lg:w-auto lg:flex-1 ${active ? "is-current" : ""}`}
                 >
                   <Thumb id={v.id} alt={v.title} />
@@ -171,8 +159,7 @@ export const VideoList = ({ title }) => {
                 </motion.button>
               );
             })}
-          </motion.div>
-        </AnimatePresence>
+          </div>
         <div className="grid md:grid-cols-2">
           <div className="bg-white px-6 py-8 sm:px-8 sm:py-10 lg:min-h-[176px]">
             <div className="flex items-center gap-3">
@@ -186,13 +173,6 @@ export const VideoList = ({ title }) => {
               <button onClick={() => cur && pick(selected)} data-testid="video-playlist-play" className="inline-flex items-center gap-2 bg-km-red px-5 py-3 font-inter text-sm font-semibold text-white transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-km-redDark">
                 <Play className="h-4 w-4" fill="currentColor" /> Play video
               </button>
-              {pages > 1 && (
-                <div className="flex items-center gap-3 font-inter text-sm text-[#555]">
-                  <button onClick={() => go(-1)} aria-label="Previous videos" data-testid="video-playlist-prev" className="flex h-10 w-10 items-center justify-center border border-[#bbb] transition-colors hover:border-km-red hover:bg-km-red hover:text-white"><ChevronLeft className="h-4 w-4" /></button>
-                  <span data-testid="video-playlist-page">{String(page + 1).padStart(2, "0")} / {String(pages).padStart(2, "0")}</span>
-                  <button onClick={() => go(1)} aria-label="Next videos" data-testid="video-playlist-next" className="flex h-10 w-10 items-center justify-center border border-[#bbb] transition-colors hover:border-km-red hover:bg-km-red hover:text-white"><ChevronRight className="h-4 w-4" /></button>
-                </div>
-              )}
             </div>
           </div>
         </div>

@@ -55,3 +55,5 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 - YouTube section redesigned to user reference (Hyundai-style): dark section, white framed panel, 4 equal tall video panels per page with small top-left labels, clip-up reveal, red active bar; bottom split white (title) / grey (current title, Play video, prev/next pager 01/02). Mobile: swipe panels
 
 - Playlist panels: flex-grow 0.9s cubic-bezier(0.19,1,0.22,1) transition, hovered panel grows to 2x (desktop)
+
+- Pagination removed; all selected videos fill the playlist panel end to end (equal flex-1, hover grows)

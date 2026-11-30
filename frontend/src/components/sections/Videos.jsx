@@ -95,16 +95,21 @@ export const VideoList = ({ title }) => {
       {status === "error" && <p className="font-inter text-white/80">Videos are unavailable right now.</p>}
       <Stagger className="km-scroll flex snap-x gap-5 overflow-x-auto pb-4" gap={0.06}>
         {videos.map((v, i) => (
-          <StaggerItem key={v.id} className="w-[240px] shrink-0 snap-start sm:w-[280px]">
-            <button onClick={() => pick(i)} data-testid={`video-item-${i}`} className={`group block w-full bg-white text-left shadow-xl transition-[transform,box-shadow] duration-300 hover:-translate-y-1 ${selected === i ? "ring-4 ring-white" : ""}`}>
-              <div className="relative aspect-video overflow-hidden">
-                <img src={v.thumbnail} alt={v.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                <span className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-km-red text-white"><Play className="ml-0.5 h-5 w-5" fill="currentColor" /></span>
-                </span>
-                {selected === i && playing && <span className="absolute left-2 top-2 bg-km-red px-2 py-0.5 font-inter text-[11px] font-semibold uppercase text-white">Now playing</span>}
-              </div>
-              <p className="mx-3 my-2 line-clamp-2 h-[44px] overflow-hidden font-inter text-[13px] font-medium leading-[22px] text-[#222]">{v.title}</p>
+          <StaggerItem key={v.id} className="w-[260px] shrink-0 snap-start sm:w-[320px]">
+            <button
+              onClick={() => pick(i)}
+              data-testid={`video-item-${i}`}
+              className={`gallery-item group relative block aspect-video w-full overflow-hidden text-left shadow-xl ${selected === i ? "ring-4 ring-white ring-offset-2 ring-offset-km-red" : ""}`}
+            >
+              <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt={v.title} loading="lazy" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+              <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-km-red text-white shadow-lg transition-transform duration-500 group-hover:scale-110">
+                <Play className="ml-0.5 h-4 w-4" fill="currentColor" />
+              </span>
+              {selected === i && playing && <span className="absolute left-3 top-3 bg-km-red px-2 py-0.5 font-inter text-[11px] font-semibold uppercase text-white">Now playing</span>}
+              <span className="absolute inset-x-0 bottom-0 px-4 pb-4">
+                <h2 className="line-clamp-2 font-inter text-[15px] font-semibold leading-[24px] text-white">{v.title}</h2>
+              </span>
             </button>
           </StaggerItem>
         ))}

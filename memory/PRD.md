@@ -40,3 +40,6 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 ## Iteration 6 (2026-11-30)
 - Header transparent (white logo = footerLogo, white nav, soft top shade) over pages starting with hero/banner; becomes solid white sticky after scroll (slide-down). Solid on Privacy/Terms
 - Hero YouTube background via IFrame API: autoplay muted, restarts 0.6s before end (endless loop, no end screen), sound toggle now works for YouTube too; hero is full screen under header
+
+## Iteration 7 (2026-11-30)
+- YouTube video cards restyled as .gallery-item (full-bleed 16:9 mqdefault thumbnail, overlaid h2 title, 1.2s hover zoom 1.06, title lift)

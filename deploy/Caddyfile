@@ -2,11 +2,24 @@
 {$DOMAIN}, www.{$DOMAIN} {
     encode gzip
 
+    # Dynamic SEO files from the database
+    rewrite /sitemap.xml /api/seo/sitemap.xml
+    rewrite /robots.txt /api/seo/robots.txt
+
     handle /api/* {
         reverse_proxy backend:8001
     }
 
-    handle {
+    # Static assets straight from the website container
+    @assets path /static/* /km/* /favicon.ico /manifest.json
+    handle @assets {
         reverse_proxy frontend:80
+    }
+
+    # Every page request: backend injects title/meta/canonical/OG/JSON-LD into the HTML
+    # (and performs admin-managed 301/302 redirects with real HTTP status codes)
+    handle {
+        rewrite * /api/seo/render?path={uri}
+        reverse_proxy backend:8001
     }
 }

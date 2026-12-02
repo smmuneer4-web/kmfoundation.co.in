@@ -67,3 +67,8 @@ To also move enquiries, export the `enquiries` collection as JSON from Emergent 
 - Only ports 80 and 443 need to be open. If you use UFW: `ufw allow 80,443/tcp`.
 - Your YouTube videos load straight from YouTube, so nothing extra is needed for them.
 - `public/index.html` loads a few Emergent preview scripts. They are harmless, and you can remove them if you like.
+
+## SEO on your own server
+- Caddy sends every page request to the backend (`/api/seo/render`). The backend puts the page's title, description, canonical, Open Graph/X tags and JSON-LD into the HTML **before** it reaches Google. It also performs your 301/302 redirects with real status codes and returns 404 for unknown URLs.
+- `https://yourdomain/sitemap.xml` and `https://yourdomain/robots.txt` are generated live from the SEO Management settings.
+- After going live, open Admin → SEO Management → Global SEO Settings, check that **Website URL** is your domain, then submit the sitemap in Google Search Console.

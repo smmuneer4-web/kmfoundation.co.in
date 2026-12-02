@@ -120,6 +120,7 @@ export default function AdminContent() {
           <button onClick={() => choose("settings")} data-testid="cms-page-settings" className={`flex w-full items-center gap-2 border-b px-4 py-3 text-left text-sm font-semibold transition-colors ${isSettings ? "bg-km-red text-white" : "hover:bg-km-soft"}`}>
             <Settings className="h-4 w-4" />Site settings
           </button>
+          <a href="/admin/seo" data-testid="cms-seo-link" className="flex w-full items-center gap-2 border-b px-4 py-3 text-left text-sm font-semibold text-km-red hover:bg-km-soft">SEO Management →</a>
           {PAGE_LIST.map(([s, label]) => (
             <button key={s} onClick={() => choose(s)} data-testid={`cms-page-${s}`} className={`block w-full px-4 py-2.5 text-left text-sm transition-colors ${slug === s ? "bg-km-red text-white" : "hover:bg-km-soft"}`}>{label}</button>
           ))}

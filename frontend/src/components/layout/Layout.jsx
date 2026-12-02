@@ -5,6 +5,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { useContent } from "../../context/ContentContext";
 import { PAGE_LIST } from "../../cms/schemas";
+import { SeoHead } from "../seo/SeoHead";
 
 const WhatsAppIcon = () => (
   <svg viewBox="0 0 32 32" className="h-6 w-6" fill="currentColor" aria-hidden="true">
@@ -40,6 +41,7 @@ export default function Layout() {
   }, [pathname]);
   return (
     <div className="min-h-screen bg-white font-inter text-[#111]">
+      <SeoHead />
       <div className="relative z-40">
         <TopBar />
         <Header overlay={overlay} />

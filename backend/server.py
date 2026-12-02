@@ -319,6 +319,9 @@ async def logout(response: Response):
 
 app.include_router(api_router)
 
+from seo import build_router as build_seo_router  # noqa: E402
+app.include_router(build_seo_router(db, get_current_user))
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,

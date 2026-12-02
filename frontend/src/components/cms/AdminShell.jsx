@@ -15,6 +15,7 @@ export const AdminShell = ({ children, testId }) => {
           <nav className="flex gap-1">
             <NavLink to="/admin/enquiries" className={tab} data-testid="admin-nav-enquiries">Enquiries</NavLink>
             <NavLink to="/admin/content" className={tab} data-testid="admin-nav-content">Website content</NavLink>
+            <NavLink to="/admin/seo" className={tab} data-testid="admin-nav-seo">SEO Management</NavLink>
           </nav>
         </div>
         <div className="flex items-center gap-3">

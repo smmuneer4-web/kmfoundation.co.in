@@ -11,6 +11,7 @@ services:
     env_file: .env
     environment:
       MONGO_URL: mongodb://mongo:27017
+      FRONTEND_ORIGIN: http://frontend:80
     depends_on:
       - mongo
 

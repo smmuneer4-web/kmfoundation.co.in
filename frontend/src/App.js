@@ -7,6 +7,8 @@ import PageRenderer from "./components/cms/PageRenderer";
 import { ContentProvider } from "./context/ContentContext";
 import { VideoProvider } from "./context/VideoContext";
 import AdminContent from "./pages/AdminContent";
+import AdminSeo from "./pages/AdminSeo";
+import NotFound from "./components/seo/SeoHead";
 import AdminLogin from "./pages/AdminLogin";
 import AdminEnquiries from "./pages/AdminEnquiries";
 
@@ -29,11 +31,12 @@ function App() {
             <Route path="/services" element={<Navigate to="/sevices" replace />} />
             <Route path="/privacy" element={<PageRenderer key="privacy" slug="privacy" />} />
             <Route path="/terms-of-use" element={<PageRenderer key="terms" slug="terms" />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/enquiries" element={<AdminEnquiries />} />
           <Route path="/admin/content" element={<AdminContent />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/admin/seo" element={<AdminSeo />} />
         </Routes>
       </BrowserRouter>
       </VideoProvider>

@@ -65,3 +65,12 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 - backend/Dockerfile, frontend/Dockerfile + nginx.conf (SPA fallback); prod build verified (yarn build ok)
 - email_service: optional RESEND_API_KEY + RESEND_FROM sends via own Resend account; else Emergent proxy (verified still sending)
 - backend/import_data.py + seed_data/content.json (current CMS content export)
+
+## Iteration 12 (2026-12-02) SEO Management System
+- Backend seo.py (router /api/seo): collections seo_settings(global), seo_pages, seo_redirects, seo_404, seo_images, seo_audit, seo_logs
+- Public: /api/seo/public?path (meta+schema+redirects+GA/GTM ids), /api/seo/sitemap.xml, /api/seo/robots.txt (admin/api always blocked, '/' block refused), /api/seo/render?path (server-side head injection + 301/302 + 404; used by deploy/Caddyfile; needs FRONTEND_ORIGIN), POST /api/seo/404, /api/seo/public/images
+- Admin (JWT): global GET/PUT (validates URL, GA4 G-, GTM GTM-), pages GET/PUT/DELETE(reset), redirects CRUD w/ loop+dup+self validation, 404 list, images alt/title, sitemap regenerate, audit (titles, dupes, desc, H1, canonical, robots, broken internal links, alt, schema, redirect chains, OG, verification) with score, preview-head, activity logs
+- JSON-LD auto: Organization/EducationalOrganization (real address/phone/email/socials), WebSite, WebPage, BreadcrumbList, FAQPage only if FAQ section; custom JSON-LD validated
+- Frontend: SeoHead in Layout (title/meta/canonical/OG/X/JSON-LD/favicon/verification/GA4/GTM, client redirects, alt text applier), NotFound page (logs 404), /admin/seo with 13 modules, live SERP preview, dark mode toggle; nav "SEO Management" in AdminShell + Website content sidebar
+- Preview/Emergent hosting: tags applied client-side (Google renders JS); true server-rendered head only via VPS Caddy route. /sitemap.xml at root only on VPS (Emergent: /api/seo/sitemap.xml)
+- Resend: already integrated (Emergent managed); verified enquiry alert email_status=sent

@@ -74,3 +74,15 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 - Frontend: SeoHead in Layout (title/meta/canonical/OG/X/JSON-LD/favicon/verification/GA4/GTM, client redirects, alt text applier), NotFound page (logs 404), /admin/seo with 13 modules, live SERP preview, dark mode toggle; nav "SEO Management" in AdminShell + Website content sidebar
 - Preview/Emergent hosting: tags applied client-side (Google renders JS); true server-rendered head only via VPS Caddy route. /sitemap.xml at root only on VPS (Emergent: /api/seo/sitemap.xml)
 - Resend: already integrated (Emergent managed); verified enquiry alert email_status=sent
+
+## Iteration 13 (2026-12-02) SEO copy, course pages, blog articles
+- SEO titles + meta descriptions written for all pages (home, services, abroad, domestic, careers, blog, privacy, terms, 2 course pages, 9 articles); audit 99/100, 0 critical (only Google verification warning)
+- New CMS pages mbbs (/mbbs-abroad) & studyabroad (/study-abroad) (CONTENT_SLUGS, PAGE_LIST, routes); Abroad cards link to them; auto Course schema + breadcrumb Home > Abroad Admissions > page
+- Blog articles: posts in Blog page blogGrid with `slug` become /blog/<slug> (pages/Article.jsx; fields slug/date/excerpt/body editable in Website content); seo.py articles()/all_routes() make them dynamic SEO pages (key post-<slug>), sitemap entries, BlogPosting schema (headline, image, author, datePublished if YYYY-MM-DD, publisher); home news cards link to articles
+- Article bodies use the original site filler text; 8 posts share the original sample title (SEO titles made unique "Article 1..8")
+- Tested: testing agent iteration_1 100% backend/frontend
+
+## Backlog
+- P1: real article text/dates & unique blog titles (user content); Google verification code / GA4 / GTM IDs
+- P2: split seo.py into modules; cache content_of per request
+

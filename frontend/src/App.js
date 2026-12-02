@@ -10,6 +10,7 @@ import AdminContent from "./pages/AdminContent";
 import AdminSeo from "./pages/AdminSeo";
 import NotFound from "./components/seo/SeoHead";
 import AdminLogin from "./pages/AdminLogin";
+import Article from "./pages/Article";
 import AdminEnquiries from "./pages/AdminEnquiries";
 
 function App() {
@@ -31,6 +32,9 @@ function App() {
             <Route path="/services" element={<Navigate to="/sevices" replace />} />
             <Route path="/privacy" element={<PageRenderer key="privacy" slug="privacy" />} />
             <Route path="/terms-of-use" element={<PageRenderer key="terms" slug="terms" />} />
+            <Route path="/mbbs-abroad" element={<PageRenderer key="mbbs" slug="mbbs" />} />
+            <Route path="/study-abroad" element={<PageRenderer key="studyabroad" slug="studyabroad" />} />
+            <Route path="/blog/:slug" element={<Article />} />
             <Route path="*" element={<NotFound />} />
           </Route>
           <Route path="/admin" element={<AdminLogin />} />

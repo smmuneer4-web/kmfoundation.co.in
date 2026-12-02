@@ -195,7 +195,7 @@ export const BlogGridS = ({ data, sid }) => (
     <Stagger className="mx-auto grid max-w-[1290px] gap-5 px-6 sm:grid-cols-2 lg:grid-cols-3" gap={0.1}>
       {(data.posts || []).map((p, i) => (
         <StaggerItem key={i}>
-          <SmartLink to={p.link} data-testid={`blog-card-${sid}-${i}`} className="group relative block overflow-hidden">
+          <SmartLink to={p.slug ? `/blog/${p.slug}` : p.link} data-testid={`blog-card-${sid}-${i}`} className="group relative block overflow-hidden">
             <img src={p.image} alt={p.title} className="aspect-[359/449] w-full object-cover transition-transform duration-[900ms] group-hover:scale-105" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/50 to-transparent px-7 pb-[26%] pt-24 text-white">
               {p.author && (

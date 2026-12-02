@@ -62,7 +62,11 @@ export const SECTION_SCHEMAS = {
     label: "Blog / news cards",
     fields: [
       f("eyebrow", "Small label"), f("title", "Title"),
-      f("posts", "Posts", "items", { fields: [f("title", "Title"), f("author", "Author"), f("image", "Image", "image"), f("link", "Link", "link")] }),
+      f("posts", "Posts", "items", { fields: [
+        f("title", "Title"), f("author", "Author"), f("image", "Image", "image"), f("link", "Link (used when no article URL name)", "link"),
+        f("slug", "Article URL name (blog/…) – Blog page only; creates a full article page"), f("date", "Published date (YYYY-MM-DD)"),
+        f("excerpt", "Short summary", "textarea"), f("body", "Article text (blank line = new paragraph)", "textarea"),
+      ] }),
     ],
     defaults: { eyebrow: "NEWS AND BLOGS", title: "Latest News", posts: [{ title: "Post title", author: "Nikesh Sharma", image: "/km/Group-248.png", link: "/blog-page" }] },
   },
@@ -179,6 +183,8 @@ export const PAGE_LIST = [
   ["contact", "Contact Us", "/contact-us"],
   ["privacy", "Privacy Policy", "/privacy"],
   ["terms", "Terms of use", "/terms-of-use"],
+  ["mbbs", "MBBS Abroad", "/mbbs-abroad"],
+  ["studyabroad", "Study Abroad", "/study-abroad"],
 ];
 
 export const newId = () => `s${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;

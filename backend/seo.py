@@ -23,8 +23,9 @@ SEO_ROUTES = [
     ("abroad", "Abroad Admissions", "/abroad-admissions"), ("domestic", "Domestic Admission", "/domestic-admission"),
     ("careers", "Careers", "/careers"), ("blog", "Blog", "/blog-page"), ("contact", "Contact Us", "/contact-us"),
     ("privacy", "Privacy Policy", "/privacy"), ("terms", "Terms of use", "/terms-of-use"),
+    ("mbbs", "MBBS Abroad", "/mbbs-abroad"), ("studyabroad", "Study Abroad", "/study-abroad"),
 ]
-ROUTE_PATHS = {p for _, _, p in SEO_ROUTES}
+COURSE_KEYS = {"mbbs", "studyabroad"}
 PRIVATE_PREFIXES = ["/admin", "/api"]
 PAGE_DEFAULTS = {
     "seo_title": "", "meta_description": "", "focus_keyword": "", "secondary_keywords": "", "canonical": "",
@@ -125,12 +126,34 @@ def build_router(db, get_current_user) -> APIRouter:
         doc.pop("_id", None)
         return {**GLOBAL_DEFAULTS, **doc}
 
+    async def articles():
+        """Blog articles = posts (with a slug) in the Blog page's news-card sections."""
+        sections = (await content_of("blog")) or []
+        out, seen = [], set()
+        for sec in sections:
+            if sec.get("type") != "blogGrid" or not sec.get("visible", True):
+                continue
+            for post in sec.get("data", {}).get("posts", []):
+                slug = re.sub(r"[^a-z0-9-]", "", str(post.get("slug", "")).lower())
+                if slug and slug not in seen:
+                    seen.add(slug)
+                    out.append((f"post-{slug}", post.get("title") or slug, f"/blog/{slug}", post))
+        return out
+
+    async def all_routes():
+        return [(k, n, p, None) for k, n, p in SEO_ROUTES] + await articles()
+
+    async def all_paths():
+        return {x[2] for x in await all_routes()}
+
     async def get_pages():
         stored = {d["path"]: d async for d in db.seo_pages.find({}, {"_id": 0})}
         out = []
-        for key, name, path in SEO_ROUTES:
-            d = {**PAGE_DEFAULTS, **stored.get(path, {})}
-            out.append({**d, "key": key, "name": name, "path": path, "configured": path in stored,
+        for key, name, path, post in await all_routes():
+            kind = "article" if post is not None else "course" if key in COURSE_KEYS else "page"
+            base = {**PAGE_DEFAULTS, **({"og_type": "article", "changefreq": "yearly", "priority": 0.6} if post is not None else {})}
+            d = {**base, **stored.get(path, {})}
+            out.append({**d, "key": key, "name": name, "path": path, "kind": kind, "post": post, "configured": path in stored,
                         "updated_at": stored.get(path, {}).get("updated_at", "")})
         return out
 
@@ -192,9 +215,30 @@ def build_router(db, get_current_user) -> APIRouter:
                           "description": p["meta_description"] or g["default_description"],
                           "isPartOf": {"@id": site(g) + "/#website"}})
             if p["breadcrumb"] and p["path"] != "/":
+                trail = [("Home", site(g) + "/")]
+                if p["kind"] == "article":
+                    trail.append(("Blog", site(g) + "/blog-page"))
+                elif p["kind"] == "course":
+                    trail.append(("Abroad Admissions", site(g) + "/abroad-admissions"))
+                trail.append((p["name"], canonical_of(g, p)))
                 graph.append({"@type": "BreadcrumbList", "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Home", "item": site(g) + "/"},
-                    {"@type": "ListItem", "position": 2, "name": p["name"], "item": canonical_of(g, p)}]})
+                    {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(trail)]})
+            desc = p["meta_description"] or g["default_description"]
+            provider = {"@type": g["org_type"] or "Organization", "@id": site(g) + "/#organization", "name": g["org_name"], "url": site(g) + "/"}
+            if p["kind"] == "course":
+                graph.append({"@type": "Course", "@id": canonical_of(g, p) + "#course", "name": p["name"], "description": desc,
+                              "url": canonical_of(g, p), "provider": provider, "inLanguage": "en"})
+            if p["kind"] == "article":
+                post = p["post"] or {}
+                art = {"@type": "BlogPosting", "@id": canonical_of(g, p) + "#article", "headline": p["name"][:110], "description": desc,
+                       "url": canonical_of(g, p), "mainEntityOfPage": canonical_of(g, p), "publisher": {**provider, "logo": abs_url(g, g["logo"])}}
+                if post.get("image"):
+                    art["image"] = abs_url(g, post["image"])
+                if post.get("author"):
+                    art["author"] = {"@type": "Person", "name": post["author"]}
+                if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(post.get("date", ""))):
+                    art["datePublished"] = post["date"]
+                graph.append(art)
             for sec in (await content_of(p["key"])) or []:
                 if sec.get("type") == "faq" and sec.get("visible", True):
                     items = [i for i in sec.get("data", {}).get("items", []) if i.get("q") and i.get("a")]
@@ -214,7 +258,7 @@ def build_router(db, get_current_user) -> APIRouter:
         p = pages.get(_clean_path(path))
         if not p:
             return g, None, None
-        img = abs_url(g, p["og_image"] or g["default_og_image"])
+        img = abs_url(g, p["og_image"] or (p["post"] or {}).get("image") or g["default_og_image"])
         title, desc = title_of(g, p), p["meta_description"] or g["default_description"]
         meta = {
             "title": title, "description": desc, "canonical": canonical_of(g, p), "robots": robots_of(g, p),
@@ -262,7 +306,7 @@ def build_router(db, get_current_user) -> APIRouter:
     @r.post("/404")
     async def log_404(body: dict, request: Request):
         path = _clean_path(str(body.get("path", "")))[:300]
-        if path in ROUTE_PATHS or any(path.startswith(x) for x in PRIVATE_PREFIXES):
+        if path in await all_paths() or any(path.startswith(x) for x in PRIVATE_PREFIXES):
             return {"ok": True}
         await db.seo_404.update_one({"path": path}, {"$inc": {"hits": 1}, "$set": {"last_seen": now(), "referrer": str(body.get("referrer", ""))[:300]},
                                                    "$setOnInsert": {"first_seen": now()}}, upsert=True)
@@ -325,7 +369,7 @@ def build_router(db, get_current_user) -> APIRouter:
 
     @r.put("/admin/pages/{key}")
     async def save_page(key: str, body: PageSeoIn, user=admin):
-        route = next((x for x in SEO_ROUTES if x[0] == key), None)
+        route = next((x for x in await all_routes() if x[0] == key), None)
         if not route:
             raise HTTPException(404, "Unknown page")
         if body.canonical and not (body.canonical.startswith("https://") or body.canonical.startswith("/")):
@@ -337,7 +381,7 @@ def build_router(db, get_current_user) -> APIRouter:
 
     @r.delete("/admin/pages/{key}")
     async def reset_page(key: str, user=admin):
-        route = next((x for x in SEO_ROUTES if x[0] == key), None)
+        route = next((x for x in await all_routes() if x[0] == key), None)
         if not route:
             raise HTTPException(404, "Unknown page")
         await db.seo_pages.delete_one({"path": route[2]})
@@ -452,6 +496,7 @@ def build_router(db, get_current_user) -> APIRouter:
         issues = []
         add = lambda sev, page, check, msg, fix: issues.append({"severity": sev, "page": page, "check": check, "message": msg, "fix": fix})  # noqa: E731
         titles, descs = {}, {}
+        known = await all_paths()
         for p in pages:
             t, d = title_of(g, p), p["meta_description"]
             titles.setdefault(t, []).append(p["path"])
@@ -483,7 +528,7 @@ def build_router(db, get_current_user) -> APIRouter:
             for sec in sections:
                 for link in re.findall(r'"(?:link|buttonLink)":\s*"(/[^"#?]*)', json.dumps(sec.get("data", {}))):
                     lp = _clean_path(link)
-                    if lp not in ROUTE_PATHS and lp not in redirects and not lp.startswith("/km/"):
+                    if lp not in known and lp not in redirects and not lp.startswith("/km/"):
                         add("critical", p["path"], "Broken link", f"Links to {lp}, which does not exist", "Fix the link in Website content or add a redirect")
             if p["auto_schema"] is False and not p["json_ld"]:
                 add("warning", p["path"], "Structured data", "No structured data", "Enable automatic schema")

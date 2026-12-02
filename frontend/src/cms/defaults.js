@@ -32,7 +32,28 @@ const stats = () => s("stats", { background: km("Group-234-3.png"), images: C.ST
 const hero = (title, crumb, img) => s("pageHero", { title, crumb, image: km(img) });
 const tiles = (list) => s("tiles", { eyebrow: "", title: "", cards: list.map(([t, img]) => ({ title: t, text: C.CARD_TEXT, image: km(img) })) });
 const YEAH = "yeah-full-length-view-travel-couple-rejoicing-while-holding-their-passport-tickets-standing-airport-hall-before-their-journey-stock-photo-1.png";
-const posts = (list) => list.map((p) => ({ title: p.title, author: "Nikesh Sharma", image: km(p.img), link: "/blog-page" }));
+const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const counts = {};
+export const BLOG_SLUGS = C.BLOG_POSTS.map((p) => {
+  const b = slugify(p.title);
+  counts[b] = (counts[b] || 0) + 1;
+  return counts[b] > 1 ? `${b}-${counts[b]}` : b;
+});
+const posts = (list) => list.map((p, i) => ({ title: p.title, author: "Nikesh Sharma", image: km(p.img), link: `/blog/${BLOG_SLUGS[i]}` }));
+const articles = () =>
+  C.BLOG_POSTS.map((p, i) => ({ slug: BLOG_SLUGS[i], title: p.title, author: "Nikesh Sharma", date: "", image: km(p.img), excerpt: "", body: C.FILLER, link: `/blog/${BLOG_SLUGS[i]}` }));
+const COURSE_TEXT = {
+  mbbs: "KM Foundation helps students who want to study MBBS abroad, from choosing the right country and university to application assistance, scholarships, interview training, visa and travel support and help after arrival. Book an appointment with our team to talk through your options.",
+};
+const coursePage = (key, title, img) => [
+  hero(title, `SERVICES / Abroad Admissions / ${title}`, "Group-213.jpg"),
+  s("about", { eyebrow: "Abroad Admissions", title, subtitle: "", text: COURSE_TEXT[key] || C.ABROAD_TEXT, image: km(img), imageRight: true, buttonText: "Book an Appointment", buttonLink: "/contact-us" }),
+  tiles(C.ABROAD_SERVICES),
+  s("showcase", { eyebrow: "Our countries list", title: "List of Country\nwe provide", image: km("Group-238-3.png") }),
+  testimonial("Anna Jain"),
+  contactBlock(),
+  logos(),
+];
 
 const LEGAL_SECTIONS = [
   ["Accuracy", "Although care has been taken in preparing the information contained in this document, Kmfoundation does not and cannot guarantee the accuracy thereof. Anyone using the information does so at their risk and shall be deemed to indemnify Kmfoundation from any and all injury or damage arising from such use."],
@@ -103,8 +124,8 @@ export const DEFAULT_PAGES = {
     hero("Abroad Admissions", "SERVICES/Abroad Admissions", "Group-213.jpg"),
     s("about", { eyebrow: "", title: "Abroad Admissions", subtitle: "", text: C.ABROAD_TEXT, image: km("image-8.png"), imageRight: true, buttonText: "", buttonLink: "" }),
     s("services", { eyebrow: "", title: "", cards: [
-      { title: "MBBS Abroad", text: C.CARD_TEXT, image: km("Group-236-3.png"), link: "", tab: false },
-      { title: "Study Abroad", text: C.CARD_TEXT, image: km("Group-237-2.png"), link: "", tab: false },
+      { title: "MBBS Abroad", text: C.CARD_TEXT, image: km("Group-236-3.png"), link: "/mbbs-abroad", tab: false },
+      { title: "Study Abroad", text: C.CARD_TEXT, image: km("Group-237-2.png"), link: "/study-abroad", tab: false },
     ] }),
     tiles(C.ABROAD_SERVICES),
     s("showcase", { eyebrow: "Our countries list", title: "List of Country\nwe provide", image: km("Group-238-3.png") }),
@@ -125,7 +146,9 @@ export const DEFAULT_PAGES = {
     hero("Careers", "Careers", "Group-220.jpg"),
     s("jobs", { title: "FIND YOUR CAREER @", highlight: "KM FOUNDATION", jobs: C.JOBS.map((j) => ({ title: j.title, location: j.location, image: km(j.img) })) }),
   ],
-  blog: [hero("Blogs", "Blogs", "Group-231.png"), s("blogGrid", { eyebrow: "", title: "", posts: posts(C.BLOG_POSTS) })],
+  blog: [hero("Blogs", "Blogs", "Group-231.png"), s("blogGrid", { eyebrow: "", title: "", posts: articles() })],
+  mbbs: coursePage("mbbs", "MBBS Abroad", "Group-236-3.png"),
+  studyabroad: coursePage("studyabroad", "Study Abroad", "Group-237-2.png"),
   contact: [
     hero("Contact us", "Contact us", "Group-232.jpg"),
     s("contactInfo", { eyebrow: "Contact With Us", title: "Feel Free To Get In\nTouch With Us", enquiries: [

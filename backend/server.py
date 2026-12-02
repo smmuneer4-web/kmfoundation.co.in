@@ -158,7 +158,7 @@ async def update_enquiry(enquiry_id: str, body: EnquiryStatus, user=Depends(get_
 
 
 # ---------- CMS content ----------
-CONTENT_SLUGS = {"settings", "home", "about", "services", "abroad", "domestic", "careers", "blog", "contact", "privacy", "terms"}
+CONTENT_SLUGS = {"settings", "home", "about", "services", "abroad", "domestic", "careers", "blog", "contact", "privacy", "terms", "mbbs", "studyabroad"}
 
 
 class ContentIn(BaseModel):

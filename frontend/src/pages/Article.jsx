@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, CalendarDays, User } from "lucide-react";
+import { ArrowLeft, CalendarDays, Facebook, User } from "lucide-react";
+import { WhatsAppIcon } from "../components/layout/Layout";
 import { useContent } from "../context/ContentContext";
 import { PageHero } from "../components/common/PageHero";
 import { Reveal } from "../components/motion";
@@ -27,6 +28,25 @@ const Related = ({ posts }) => (
   </div>
 );
 
+const ShareButtons = ({ title }) => {
+  const url = window.location.origin + window.location.pathname;
+  const links = [
+    ["whatsapp", "WhatsApp", `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`, <WhatsAppIcon className="h-4 w-4" />, "bg-[#25D366] hover:bg-[#1ebe5b]"],
+    ["facebook", "Facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, <Facebook className="h-4 w-4" />, "bg-[#1877F2] hover:bg-[#0f63d4]"],
+  ];
+  return (
+    <div className="mt-10 flex flex-wrap items-center gap-3 border-t pt-6" data-testid="article-share">
+      <span className="text-sm font-semibold text-[#111]">Share this article:</span>
+      {links.map(([k, label, href, icon, cls]) => (
+        <a key={k} href={href} target="_blank" rel="noopener noreferrer" data-testid={`article-share-${k}`}
+          className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white transition-[background-color,transform] duration-300 hover:-translate-y-0.5 ${cls}`}>
+          {icon}{label}
+        </a>
+      ))}
+    </div>
+  );
+};
+
 export default function Article() {
   const { slug } = useParams();
   const { getPage, ready } = useContent();
@@ -53,6 +73,7 @@ export default function Article() {
         <div className="mt-6 space-y-5 text-[15px] leading-7 text-[#555]" data-testid="article-body">
           {paragraphs.map((t, i) => <p key={i} className="whitespace-pre-line">{t}</p>)}
         </div>
+        <ShareButtons title={post.title} />
         {posts.length > 1 && <Related posts={posts.filter((p) => p.slug !== slug).slice(0, 3)} />}
       </article>
     </div>

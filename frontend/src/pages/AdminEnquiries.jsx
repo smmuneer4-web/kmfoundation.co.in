@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Mail, Phone, RefreshCw, Search, Inbox } from "lucide-react";
+import { Mail, Phone, RefreshCw, Search, Inbox, GraduationCap } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { api, formatApiError } from "../lib/api";
 import { AdminShell } from "../components/cms/AdminShell";
@@ -18,9 +18,10 @@ const EnquiryCard = ({ e, onStatus }) => (
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h3 className="text-lg font-semibold">{e.name}</h3>
-        <p className="text-xs text-[#888]">{new Date(e.created_at).toLocaleString()} · {e.source}</p>
+        <p className="text-xs text-[#888]">{new Date(e.created_at).toLocaleString()} · {e.source}{e.page ? ` · from ${e.page}` : ""}</p>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        {e.course && <Badge className="rounded-none bg-[#111] text-white" data-testid={`enquiry-course-${e.id}`}><GraduationCap className="mr-1 h-3.5 w-3.5" />{e.course}</Badge>}
         <Badge className={`rounded-none capitalize ${STATUS_CLS[e.status]}`}>{e.status}</Badge>
         <Select value={e.status} onValueChange={(v) => onStatus(e.id, v)}>
           <SelectTrigger className="h-8 w-32 rounded-none" data-testid={`enquiry-status-${e.id}`}><SelectValue /></SelectTrigger>
@@ -46,6 +47,7 @@ export default function AdminEnquiries() {
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState("all");
+  const [course, setCourse] = useState("all");
 
   const load = async () => {
     setLoading(true);
@@ -72,7 +74,8 @@ export default function AdminEnquiries() {
 
   const shown = useMemo(() => items.filter((e) =>
     (filter === "all" || e.status === filter) &&
-    `${e.name} ${e.email} ${e.phone} ${e.subject} ${e.message}`.toLowerCase().includes(q.toLowerCase())), [items, q, filter]);
+    (course === "all" || (course === "none" ? !e.course : e.course === course)) &&
+    `${e.name} ${e.email} ${e.phone} ${e.subject} ${e.message} ${e.page}`.toLowerCase().includes(q.toLowerCase())), [items, q, filter, course]);
 
   if (user === null) return <div className="p-10 font-inter">Loading…</div>;
   if (user === false) return <Navigate to="/admin" replace />;
@@ -97,6 +100,15 @@ export default function AdminEnquiries() {
             <SelectContent>
               <SelectItem value="all">All statuses</SelectItem>
               {STATUS.map((s) => <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={course} onValueChange={setCourse}>
+            <SelectTrigger className="h-11 w-full rounded-none bg-white sm:w-44" data-testid="enquiries-course-filter"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All courses</SelectItem>
+              <SelectItem value="MBBS Abroad">MBBS Abroad</SelectItem>
+              <SelectItem value="Study Abroad">Study Abroad</SelectItem>
+              <SelectItem value="none">Other pages</SelectItem>
             </SelectContent>
           </Select>
         </div>

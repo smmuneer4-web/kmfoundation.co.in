@@ -82,6 +82,13 @@ Email: Emergent managed Resend (email_service.py) → OWNER_EMAIL. Admin JWT aut
 - Article bodies use the original site filler text; 8 posts share the original sample title (SEO titles made unique "Article 1..8")
 - Tested: testing agent iteration_1 100% backend/frontend
 
+## Iteration 14 (2026-12-02) Course enquiry tag + article share
+- EnquiryForm sends `page` (pathname); backend stores page + derives `course` (/mbbs-abroad → MBBS Abroad, /study-abroad → Study Abroad); shown in alert email (Course, Page rows)
+- Admin Enquiries: course badge, "from /page" line, course filter (All / MBBS Abroad / Study Abroad / Other pages), search includes page
+- Article page: WhatsApp + Facebook share buttons (article-share-whatsapp / -facebook)
+- Self-tested: curl (course saved, email sent), screenshots admin 1440 + article 390
+
+
 ## Backlog
 - P1: real article text/dates & unique blog titles (user content); Google verification code / GA4 / GTM IDs
 - P2: split seo.py into modules; cache content_of per request

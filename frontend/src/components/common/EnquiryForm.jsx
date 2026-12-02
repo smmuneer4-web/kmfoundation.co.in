@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import { Loader2, Send } from "lucide-react";
 import { Input } from "../ui/input";
@@ -17,13 +18,14 @@ const FIELDS = [
 export const EnquiryForm = ({ source, defaultSubject = "", testId = "enquiry-form", onDone }) => {
   const [form, setForm] = useState({ ...EMPTY, subject: defaultSubject });
   const [loading, setLoading] = useState(false);
+  const { pathname } = useLocation();
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const submit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
-      const { data } = await api.post("/enquiries", { ...form, source });
+      const { data } = await api.post("/enquiries", { ...form, source, page: pathname });
       toast.success(data.message);
       setForm({ ...EMPTY, subject: defaultSubject });
       onDone?.();

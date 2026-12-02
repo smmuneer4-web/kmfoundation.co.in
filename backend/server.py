@@ -71,6 +71,10 @@ class EnquiryIn(BaseModel):
     subject: str = Field(default="", max_length=200)
     message: str = Field(default="", max_length=4000)
     source: str = Field(default="website", max_length=60)
+    page: str = Field(default="", max_length=200)
+
+
+COURSE_PAGES = {"/mbbs-abroad": "MBBS Abroad", "/study-abroad": "Study Abroad"}
 
 
 class Enquiry(BaseDocument):
@@ -80,6 +84,8 @@ class Enquiry(BaseDocument):
     subject: str = ""
     message: str = ""
     source: str = "website"
+    page: str = ""
+    course: str = ""
     status: str = "new"
     email_status: str = "pending"
     created_at: str
@@ -107,7 +113,8 @@ async def root():
 # ---------- Enquiries ----------
 def _enquiry_email_html(e: Enquiry) -> str:
     rows = [("Name", e.name), ("Email", e.email), ("Phone", e.phone),
-            ("Subject", e.subject or "-"), ("Form", e.source), ("Message", e.message or "-")]
+            ("Subject", e.subject or "-"), ("Course", e.course or "-"), ("Page", e.page or "-"), ("Form", e.source),
+            ("Message", e.message or "-")]
     trs = "".join(
         f'<tr><td style="padding:8px 12px;border-bottom:1px solid #eee;color:#666;width:120px">{k}</td>'
         f'<td style="padding:8px 12px;border-bottom:1px solid #eee;color:#111">{escape(v)}</td></tr>'
@@ -133,7 +140,9 @@ async def _notify_owner(enquiry: Enquiry):
 
 @api_router.post("/enquiries", status_code=201)
 async def create_enquiry(payload: EnquiryIn, background: BackgroundTasks):
-    enquiry = Enquiry(**payload.model_dump(), created_at=datetime.now(timezone.utc).isoformat())
+    page = "/" + payload.page.strip().split("?")[0].strip("/")
+    enquiry = Enquiry(**{**payload.model_dump(), "page": page if payload.page else ""}, course=COURSE_PAGES.get(page, ""),
+                      created_at=datetime.now(timezone.utc).isoformat())
     res = await db.enquiries.insert_one(enquiry.to_mongo())
     enquiry.id = str(res.inserted_id)
     background.add_task(_notify_owner, enquiry)

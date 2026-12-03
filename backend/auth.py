@@ -52,12 +52,24 @@ def make_current_user(db):
 
 
 async def seed_admin(db):
+    from pymongo.errors import DuplicateKeyError
+
     email = os.environ["ADMIN_EMAIL"].lower()
-    if await db.users.find_one({"email": email}) is None:
-        await db.users.insert_one({
-            "email": email,
-            "password_hash": hash_password(os.environ["ADMIN_PASSWORD"]),
-            "name": "Admin",
-            "role": "admin",
-            "created_at": datetime.now(timezone.utc).isoformat(),
-        })
+    admin_document = {
+        "email": email,
+        "password_hash": hash_password(os.environ["ADMIN_PASSWORD"]),
+        "name": "Admin",
+        "role": "admin",
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+    try:
+        await db.users.update_one(
+            {"email": email},
+            {"$setOnInsert": admin_document},
+            upsert=True,
+        )
+    except DuplicateKeyError:
+        # Another worker may have inserted the same email concurrently.
+        if await db.users.find_one({"email": email}, {"_id": 1}) is None:
+            raise

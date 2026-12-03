@@ -92,3 +92,7 @@ credentials.json
 
 backend/seed_data/enquiries.json
 deploy/.env
+frontend/node_modules/.cache/default-development/0.pack
+
+# Integration Python virtual environment
+backend/.venv312/
